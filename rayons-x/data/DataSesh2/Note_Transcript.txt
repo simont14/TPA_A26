@@ -1,0 +1,64 @@
+Séance 2 (26 novembre 2026)
+
+Mesures de la boîte au pied à coulisse (séance 2):
+Hauteur: 54 mm
+Côtés: 53.5 mm x 53.5 mm
+Épaisseur des parois: 1.2 mm
+(Séance 1, même boîte: 53.8mm x 53.8mm x 54.4mm)
+
+Dimensions de la coquille: déjà prises à la séance 1, inscrites sur les photos
+dans DataSesh1/Images/Mesures (Mesures1.jpg: 22mm et 32.75mm, etc.) et les
+épaisseurs dans DataSesh1/Images/Notes/Note_Transcript.txt.
+
+Étape 2 (référence de taille collée sur l'écran):
+Objet: rondelle (washer) au lieu d'une pièce de monnaie
+Diamètre intérieur: 17.35 mm
+Diamètre extérieur: 44.55 mm
+Épaisseur: 3.1 mm
+Écart rondelle-écran: aucun, la rondelle touche l'écran
+Réglages: 800 ms, 35 kV, 1 mA, 1 projection, projection 500x500,
+reconstruction 460x460x460
+Fichiers: DataSesh2/Washer (Washer_1.ct, Washer_1.ct3d,
+Projections/Washer_1/Projection0.png)
+Note: dans Washer_1.ct, d = 0.3289 (séance 1: d = 0.3333). Le cercle de
+l'écran fait 475.3 px de diamètre ici contre 476.3 px à la séance 1, donc
+l'échelle des pixels est la même à 0.2 % près.
+
+Résultat (analyse Python, seuil à mi-hauteur, ajustement de cercle):
+Diamètre intérieur: 58.03 px
+Diamètre extérieur: 144.59 px
+Taille du pixel à la surface de l'écran: 0.3055 mm/px
+(combinaison des deux diamètres, qui annule le décalage des bords d'environ
+0.19 mm dû au flou; seuls: 0.299 mm/px intérieur, 0.308 mm/px extérieur)
+
+Correction du grossissement de la rondelle: le milieu de la rondelle est à
+environ 1.55 mm (moitié de 3.1 mm) devant la surface de l'écran, plus la
+profondeur de la couche fluorescente (inconnue, quelques mm au plus).
+M = dsd/(dsd - écart) = 1.004 à 1.008 avec dsd = 391.5 mm.
+Taille du pixel dans le plan de l'écran: 0.3055 x M = 0.307 mm/px (+- 0.001)
+
+Étape 3 (scan avec champ plat):
+Pixels défectueux (rayons X éteints): 25 pixels défectueux trouvés
+Image d'offset: pas de bouton, elle existe seulement pour le capteur numérique,
+pas pour la caméra devant l'écran fluorescent (manuel Tomodensitométrie)
+Montage: 5 équipes sont passées depuis la séance 1, le montage a changé.
+dde et dsd à remesurer.
+dde (écran - centre du poteau): 140 mm
+dsd (centre de la surface qui émet du tube - écran): 391.5 mm, même valeur
+qu'à la séance 1 (même machine, le tube et l'écran sont fixes)
+Grossissement à l'axe: M = dsd/(dsd - dde) = 391.5/251.5 = 1.557
+Liste des pixels défectueux: DataSesh2/DefectivePixels.txt
+Image de référence (champ plat): faite, rayons X allumés, rien entre le tube
+et l'écran.
+
+Scan Coquille (DataSesh2/Coquille: Coquille.ct, Coquille.ct3d,
+Projections/Coquille):
+Avec pixels défectueux et champ plat. Anode Cu, 35 kV, 1 mA, 800 ms,
+180 projections, projection 500x500, reconstruction 460x460x460.
+dde = 140 mm.
+La coquille n'est pas placée comme à la séance 1 dans la boîte (orientation
+différente). Il faudra la réorienter pour comparer avec les scans de la
+séance 1.
+Toute la boîte est visible dans les projections et dans la reconstruction.
+Le bord de l'écran est aux mêmes pixels que sur l'image de la rondelle (le
+champ plat éclaircit seulement le bord), donc l'échelle des pixels est la même.
