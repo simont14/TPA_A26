@@ -1,0 +1,334 @@
+\documentclass[11pt,letterpaper]{article}
+% PDF reproductible : sans date de compilation ni identifiant aleatoire
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage{float}
+
+% Pour Dessin
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, patterns, decorations.pathreplacing}
+
+% packetages pour ecrire en français
+\usepackage[french]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+
+% pour les maths, les graphiques et la navigation dans le pdf
+\usepackage{amsmath, amssymb, mathtools, bm, array}
+\usepackage{graphicx,caption,subcaption}
+\graphicspath{{./}}
+\usepackage{hyperref}
+\hypersetup{
+    pdftitle={Tomographie d'une coquille avec un appareil à rayons X},
+    pdfauthor={L-F. Brodeur (LFBRO1), S. L-Tremblay (SILAT10)}
+}
+
+% marges, police de caractère et header
+\usepackage{geometry}
+\geometry{top=23mm, bottom=23mm, left=20mm, right=20mm}
+\usepackage{cochineal}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+
+\parindent=0mm % pas d'indentation
+
+\lhead{L-F. Brodeur (IDUL: LFBRO1) et S. L-Tremblay (IDUL: SILAT10)}
+\rhead{Rayons X: tomographie}
+\fancyheadoffset{0 cm}
+
+\setlength{\headheight}{13.6pt}
+% placement des figures: laisser plus de place aux figures sur une page de texte
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.85}
+\predisplaypenalty=0 % permet une coupure de page juste avant une equation
+\addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+
+% Bibliographie: une reference n'apparait que si elle est citee dans le texte.
+\makeatletter
+\def\citation#1{\@for\@clecitee:=#1\do{\expandafter\gdef\csname refcitee@\@clecitee\endcsname{}}}
+\newcommand{\refsicitee}[2]{\@ifundefined{refcitee@#1}{}{\bibitem{#1}#2}}
+\makeatother
+
+\newcommand{\beq}[1]{\begin{equation} \label{#1}}
+\def\enq{\end{equation}}
+
+\begin{document}
+\shorthandoff{;:!?}
+\thispagestyle{empty}
+\begin{center}
+
+\noindent
+\begin{minipage}[t]{0.5\textwidth}
+\raggedright
+{\large GPH-3000 \textit{Travaux pratiques avancés}}\\
+{\large Automne 2026 $\vert$ GPH-3000 (Groupe: 85213)}
+\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}
+\raggedleft
+{\large \textsc{L-F. Brodeur (IDUL: LFBRO1)}}\\
+{\large \textsc{S. L-Tremblay (IDUL: SILAT10)}}
+\end{minipage}
+\\~\\
+\vspace{1em}
+{\Large \textbf{Tomographie d'une coquille avec un appareil à rayons X} }\\
+[0.3em]
+{\large Dates du laboratoire: 19 et 26 novembre 2026 \qquad\qquad Dernière modification le \today}
+
+\end{center}
+
+\vspace{0.5em}
+\subsection*{Résumé}
+En 2005, la tomographie par rayons X a permis de lire des inscriptions cachées à l'intérieur des morceaux corrodés de la machine d'Anticythère, un calculateur astronomique grec vieux de plus de 2000~ans \cite{freeth}. Dans ce laboratoire, une coquille a été scannée en tomographie avec un appareil à rayons X, en changeant la tension et le courant du tube à rayons X et la distance entre l'objet et l'écran. Les parois de la coquille font entre 0,33 et 0,65~mm et elle a une géométrie de spirale cachée à l'intérieur, ce qui fait d'elle un bon objet pour tester un scanner. Le but était de voir comment ces réglages changent l'image, et de vérifier si l'échelle de taille était possible à obtenir à l'aide de trucs de calibration et permettrait d'obtenir les vraies dimensions. Le contraste sur bruit de l'image passe de 0 à 9,6 entre 10~kV et 35~kV et de 1,3 à 9,6 entre 0,01~mA et 1~mA. Par contre, il ne change presque plus au-dessus de 0,25~mA, parce que le capteur de la caméra n'est plus proportionnel au signal. À l'aide d'une échelle obtenue avec la taille exacte d'une rondelle fixée sur l'écran et avec les distances objet-écran de chaque scan, les dimensions des scans ont la bonne taille à 0,5~\% près. L'épaisseur des parois de la coquille obtenue avec les scans est de 1,1~mm, ceci est deux fois leur vraie épaisseur, à cause du floutage de l'écran et de la caméra. Cette façon de vérifier l'échelle avec un objet de taille connue est aussi utilisée par les scanners industriels qui servent à mesurer des pièces \cite{kruth}.
+
+\section{Introduction}
+
+En 1971, le premier scanner de Godfrey Hounsfield a fait une image du cerveau d'une patiente à Londres. Chaque coupe demandait plusieurs minutes de mesure et le calcul se faisait sur un ordinateur séparé \cite{hounsfield}. L'idée pour ce laboratoire est la même: on prend des radiographies d'un objet sous plusieurs angles, puis un calcul reconstruit la géométrie 3D point par point.
+
+Dans ce laboratoire, une coquille a été scannée avec un appareil à rayons X. Il y avait deux objectifs. Premièrement, voir comment la tension du tube à rayons X, son courant et la distance entre l'objet et l'écran changent l'image reconstruite. Deuxièmement, tester si c'est possible de faire une reconstruction avec des dimensions à l'échelle en utilisant une référence de taille connue. C'est aussi ce qui se fait avec les scanners industriels qui servent à mesurer des pièces: on scanne un objet de référence, souvent une barre avec deux billes à une distance connue et on peut ensuite corriger l'échelle \cite{kruth}. Pour vérifier l'exactitude des dimensions de la reconstruction, on compare la reconstruction à des mesures faites avec un pied à coulisse.
+
+La Section~\ref{sec:theorie} donne la théorie, et la Section~\ref{sec:methodologie} décrit le montage, les scans et l'analyse. Les résultats sont présentés à la Section~\ref{sec:resultats}, ils sont discutés à la Section~\ref{sec:discussion} et la Section~\ref{sec:conclusion} conclut.
+
+\section{Théorie}
+\label{sec:theorie}
+
+\subsubsection*{Atténuation et projection}
+Quand des rayons X traversent un objet, une partie des photons est absorbée ou déviée. Pour un rayon qui traverse l'objet en ligne droite, l'intensité qui ressort suit la loi de Beer-Lambert \cite{bushberg}:
+\beq{eq:beer}
+    I = I_0 \exp\left(-\int \mu \,\mathrm{d}l\right) \quad\Rightarrow\quad P = \ln\frac{I_0}{I} = \int \mu \,\mathrm{d}l ,
+\enq
+où $I_0$ est l'intensité sans objet et $\mu$ est le coefficient d'atténuation du matériau à chaque point du rayon. Une radiographie donne donc, pour chaque pixel, la somme de $\mu$ le long d'un rayon. On appelle ça une projection, et $P$ est la valeur de la projection pour un pixel.
+
+Aux énergies utilisées dans ce laboratoire (35~keV au maximum), c'est surtout l'effet photoélectrique qui absorbe les photons. Il baisse très vite quand l'énergie monte (environ en $1/E^3$) \cite{bushberg}. Plus la tension $U$ du tube est grande, plus les photons sont énergétiques. Ils passent alors plus facilement à travers l'objet, donc $\mu$ et le contraste baissent, mais il y a plus de photons qui arrivent à l'écran.
+
+\subsubsection*{Bruit}
+Le nombre de photons $N$ qui arrive sur un pixel suit une loi de Poisson, donc son écart-type est $\sqrt{N}$. Comme $N$ est proportionnel au courant $I_t$ du tube, le bruit relatif d'une projection et le bruit dans l'image reconstruite devraient baisser en
+\beq{eq:bruit}
+    \sigma \propto \frac{1}{\sqrt{N}} \propto I_t^{-1/2} .
+\enq
+
+\subsubsection*{Reconstruction}
+Pour retrouver $\mu$ en chaque point à partir des projections, on utilise une rétroprojection filtrée \cite{kak}. Chaque projection est filtrée par un filtre rampe, qui enlève le flou, puis elle est étalée le long des rayons dans le volume, et on somme pour tous les angles. On suppose ici que la source est un point et que le faisceau est projeté en cône. La version de la rétroprojection filtrée pour un faisceau en cône s'appelle l'algorithme FDK \cite{fdk}. Pour savoir où passe chaque rayon, il faut connaître la géométrie du montage (Figure~\ref{fig:schema}): la distance source-écran $D_{SE}$ et la distance objet-écran $D_{OE}$, ou plutôt la distance source-objet $D_{SO} = D_{SE} - D_{OE}$.
+
+\subsubsection*{Grossissement}
+Comme le faisceau s'ouvre en cône, l'ombre de l'objet sur l'écran est plus grande que l'objet. Pour un point sur l'axe de rotation, le grossissement est
+\beq{eq:M}
+    M = \frac{D_{SE}}{D_{SO}} = \frac{D_{SE}}{D_{SE} - D_{OE}} .
+\enq
+Un pixel de taille $p$ sur l'écran correspond donc à une longueur $p/M$ au niveau de l'objet. Par contre, la source n'est pas un point parfait, et son flou grossit aussi avec $M$ \cite{bushberg}.
+
+\section{Méthodologie}
+\label{sec:methodologie}
+
+\subsubsection*{Montage}
+Les scans ont été faits avec l'appareil à rayons X Leybold 554~800 et son module de tomographie \cite{protocole, leybold}, avec le tube à anode de cuivre. Les rayons X frappent un écran fluorescent de 15~cm de diamètre derrière lequel une caméra filme la lumière de l'écran. La coquille était dans une boîte en plastique de $53{,}5 \times 53{,}5 \times 54~\text{mm}$ avec des parois de 1,2~mm, tenue par de la ouate. La boîte était fixée sur le poteau du goniomètre avec de la gommette et celui-ci tourne pendant le scan (Figure~\ref{fig:schema}).
+
+\begin{figure}[tbp]
+    \centering
+    \begin{tikzpicture}[scale=0.8, >=Stealth]
+        % faisceau
+        \fill[blue!8] (0,0) -- (9,-2.2) -- (9,2.2) -- cycle;
+        \draw[blue!70!black, thick] (0,0) -- (9,2.2);
+        \draw[blue!70!black, thick] (0,0) -- (9,-2.2);
+        \node[blue!70!black, above, rotate=13.7] at (2.6,0.65) {\small rayons X};
+        % source
+        \fill (0,0) circle (0.09);
+        \node[left] at (-0.15,0) {source};
+        % boite et coquille sur l'axe
+        \begin{scope}[shift={(5.5,0)}, rotate=20]
+            \fill[gray!25] (-0.65,-0.65) rectangle (0.65,0.65);
+            \draw (-0.65,-0.65) rectangle (0.65,0.65);
+        \end{scope}
+        \fill[brown!45] (5.5,0) circle (0.38);
+        \draw (5.5,0) circle (0.38);
+        \fill (5.5,0) circle (0.04);
+        \draw[->] (6.55,-0.75) arc (-35:35:1.3);
+        \node[left] at (4.5,0) {\small objet};
+        % ecran
+        \fill[gray!70] (9,-2.4) rectangle (9.2,2.4);
+        \node[below] at (9.1,-2.4) {écran};
+        % camera derriere l'ecran
+        \fill[gray!60] (10.6,-0.4) rectangle (11.8,0.4);
+        \draw (10.6,-0.4) rectangle (11.8,0.4);
+        \fill[gray!35] (10.6,-0.22) -- (10.1,-0.38) -- (10.1,0.38) -- (10.6,0.22) -- cycle;
+        \draw (10.6,-0.22) -- (10.1,-0.38) -- (10.1,0.38) -- (10.6,0.22) -- cycle;
+        \node[below] at (11.0,-0.45) {caméra};
+        % cotes
+        \draw[gray] (0,0.2) -- (0,4.15);
+        \draw[gray] (5.5,1.55) -- (5.5,2.75);
+        \draw[gray] (9,2.5) -- (9,4.15);
+        \draw[<->] (0,2.6) -- (5.5,2.6) node[midway, above] {$D_{SO}$};
+        \draw[<->] (5.5,2.6) -- (9,2.6) node[midway, above] {$D_{OE}$};
+        \draw[<->] (0,4.0) -- (9,4.0) node[midway, above] {$D_{SE}$};
+    \end{tikzpicture}
+    \caption{Schéma du montage vu de côté.}
+    \label{fig:schema}
+\end{figure}
+
+Chaque scan compte 180~projections sur un tour complet donc une aux $2^\circ$, avec un temps d'exposition de 800~ms par projection. Le scan de référence (base) est à 35~kV, 1~mA et avec $D_{OE} = 170~\text{mm}$, et il a été fait deux fois pour caractériser la répétabilité de la mesure. Le Tableau~\ref{tab:scans} donne la liste des scans faits durant le laboratoire. Entre tous les scans, la coquille n'a pas été sortie de la boîte et la boîte est restée fixée sur le poteau du goniomètre, pour garder la même configuration pour toutes les mesures.
+
+\begin{table}[tbp]
+\centering
+\caption{Liste des scans.}
+\label{tab:scans}
+\small
+\begin{tabular}{lll}
+\hline
+Variable & Valeurs & Autres réglages \\
+\hline
+Tension $U$ & 10, 15, 20, 25, 30, 35~kV & 1~mA, $D_{OE} = 170~\text{mm}$ \\
+Courant $I_t$ & 0,01, 0,05, 0,1, 0,25, 0,5, 0,75, 1~mA & 35~kV, $D_{OE} = 170~\text{mm}$ \\
+Distance $D_{OE}$ & 132,5, 170, 196,5, 211,5~mm & 35~kV, 1~mA \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Échelle}
+Les distances $D_{OE}$ ont été mesurées à la règle entre l'écran et le centre du poteau, et la distance source-écran est $D_{SE} = 391{,}5~\text{mm}$. On estime l'incertitude de ces mesures à $\pm 3~\text{mm}$, parce que la mesure n'est pas évidente à faire à la règle dans l'appareil. Comme référence de taille pour trouver la taille d'un pixel sur l'écran, une rondelle en acier (diamètres intérieur de 17,35 et extérieur de 44,55~mm et épaisseur de 3,1~mm) a été collée au centre de l'écran et radiographiée. Dans l'image, les bords de la rondelle ne sont pas nets, parce que la lumière s'étale un peu dans l'écran fluorescent et dans la caméra. Un bord est mesuré là où l'image est à mi-chemin entre le sombre de la rondelle et le clair autour. Si la caméra était proportionnelle à la lumière, ce point tomberait exactement sur le vrai bord, puisque le flou étale la lumière autant d'un côté que de l'autre. Par contre, à 35~kV et 1~mA, la caméra écrase les zones claires (Section~\ref{sec:discussion}). Le haut de la transition est aplati, donc le niveau à mi-chemin est atteint plus tôt, du côté sombre. Le bord mesuré est donc décalé vers le métal, autant pour le trou que pour l'extérieur: le trou paraît un peu plus grand qu'en vrai et l'extérieur un peu plus petit, d'autant de pixels. En additionnant les deux diamètres, ces deux erreurs s'annulent. La rondelle est assez mince pour que l'effet de son épaisseur sur ses bords change la taille du pixel de moins de 0,2~\%, et elle a été centrée. On suppose donc ici une rondelle parfaitement mince et parfaitement centrée.
+
+\subsubsection*{Reconstruction et analyse}
+Le logiciel de l'appareil fait sa propre reconstruction, mais il utilise une géométrie fixe qui ne correspond pas à nos distances. Les projections ont donc été reconstruites en Python avec l'algorithme FDK et la vraie géométrie du montage. Pour la reconstruction, il faut savoir où se trouve l'axe de rotation du poteau dans l'image. Si on se trompe de position, chaque contour de la coquille apparaît en double. L'axe est un peu penché dans l'image (environ $1{,}5^\circ$) et ça a été pris en compte. Les volumes ont des voxels de 0,25~mm.
+
+Pour vérifier l'échelle, on mesure la boîte en plastique de la coquille dans le volume reconstruit. On prend la distance horizontale entre les centres de deux parois opposées de la boîte, qui devrait être $53{,}5 - 1{,}2 = 52{,}3~\text{mm}$. Si la reconstruction donne une autre valeur, ça veut dire que le vrai grossissement n'est pas celui calculé avec la règle. Pour les quatre positions de l'objet, on compare aussi directement les projections: la projection d'un scan est agrandie ou rapetissée jusqu'à ce qu'elle se superpose le mieux à celle du scan de référence, au même angle. Le facteur trouvé est le rapport des grossissements.
+
+Pour comparer les réglages du tube, une coupe horizontale a été reconstruite pour chaque scan, au même endroit dans la coquille. Le contraste sur bruit de cette coupe est
+\beq{eq:cnr}
+    C = \frac{\bar\mu_c - \bar\mu_f}{\sigma_f} ,
+\enq
+où $\bar\mu_c$ est la moyenne de $\mu$ dans les pixels de la coquille, $\bar\mu_f$ est la moyenne de $\mu$ dans les pixels du fond et $\sigma_f$ est l'écart-type de $\mu$ dans le fond. Les zones de la coquille et du fond sont les mêmes pour tous les scans.
+
+\section{Résultats}
+\label{sec:resultats}
+
+\subsubsection*{Taille du pixel}
+Sur la radiographie de la rondelle, le diamètre intérieur mesure 57,99~px et le diamètre extérieur 144,63~px. Pris tout seul, le trou donne 0,301~mm/px et l'extérieur 0,310~mm/px. Les deux bords sont donc déplacés d'environ 0,19~mm vers le métal par le flou. En additionnant les deux diamètres et en corrigeant le grossissement de l'image de la rondelle dû à l'épaisseur de l'écran et de la rondelle, $M_r = 1{,}007$, calculé avec l'équation~\ref{eq:M} et une distance d'environ 2,5~mm entre le milieu de la rondelle et la couche fluorescente de l'écran, on trouve une taille de pixel sur l'écran de
+\beq{eq:pixel}
+    p = \frac{(D_\text{ext} + D_\text{int})\,M_r}{N_\text{ext} + N_\text{int}} = 0{,}3075 \pm 0{,}0008~\text{mm/px} .
+\enq
+L'incertitude vient de la distance entre la rondelle et la couche fluorescente de l'écran, celle qui transforme les rayons X en lumière. On ne connaît pas exactement la profondeur de cette couche dans l'écran, donc on prend $\pm 1~\text{mm}$. Le bord de l'écran est sur les mêmes pixels dans toutes les images, donc $p$ est le même pour tous les scans.
+
+\subsubsection*{Reconstruction et échelle}
+La Figure~\ref{fig:reconstruction} montre une visualisation 3D du scan de référence, reconstruit avec $D_{OE} = 170~\text{mm}$, vu de côté et vu du dessus.
+\begin{figure}[tbp]
+    \centering
+    \begin{subfigure}[b]{0.41\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../figures/01_rendu_cote.png}
+        \caption{Vue de côté.}
+        \label{fig:rendu_cote}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[b]{0.54\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{../figures/01_rendu_dessus.png}
+        \caption{Vue du dessus.}
+        \label{fig:rendu_dessus}
+    \end{subfigure}
+    \caption{Vues 3D du scan de référence (35~kV, 1~mA, $D_{OE} = 170~\text{mm}$).}
+    \label{fig:reconstruction}
+\end{figure}
+
+Le grossissement calculé avec la règle avec l'équation~\ref{eq:M} a une incertitude qui vient des deux distances:
+\beq{eq:dM}
+    \Delta M = \sqrt{\left(\frac{\partial M}{\partial D_{SE}}\,\Delta D_{SE}\right)^2 + \left(\frac{\partial M}{\partial D_{OE}}\,\Delta D_{OE}\right)^2}
+    = \frac{\sqrt{\left(D_{OE}\,\Delta D_{SE}\right)^2 + \left(D_{SE}\,\Delta D_{OE}\right)^2}}{\left(D_{SE} - D_{OE}\right)^2} .
+\enq
+Pour le scan de référence, la distance entre les parois de la boîte dans la reconstruction est de $52{,}55 \pm 0{,}06~\text{mm}$, alors que la valeur attendue avec le pied à coulisse est de 52,3~mm. La reconstruction donne donc la bonne taille de boîte. Le grossissement mesuré à la règle est de $1{,}767 \pm 0{,}026$, et le grossissement qu'il faudrait pour avoir exactement 52,3~mm, $1{,}776 \pm 0{,}011$, est dans cette incertitude. L'incertitude de $1{,}776$ vient de la taille de la boîte au pied à coulisse: on a trouvé 53,8~mm une fois et 53,5~mm une autre fois, donc $\pm 0{,}3~\text{mm}$.
+
+Le Tableau~\ref{tab:positions} donne le rapport des grossissements entre les quatre positions de l'objet. Les rapports mesurés sur les projections sont tous à moins de deux incertitudes de ceux calculés avec la règle. En prenant le grossissement de la boîte pour $D_{OE} = 170~\text{mm}$, on peut aussi calculer la distance $D_{OE}$ qui donne chaque rapport mesuré. Elle s'écarte de 5 à 7~mm de la distance prise à la règle.
+
+\begin{table}[tbp]
+\centering
+\caption{Rapport des grossissements par rapport au scan à $D_{OE} = 170~\text{mm}$.}
+\label{tab:positions}
+\small
+\begin{tabular}{cccc}
+\hline
+$D_{OE}$ règle (mm) & Rapport avec la règle & Rapport mesuré & $D_{OE}$ avec le rapport (mm) \\
+\hline
+132,5 & $0{,}855 \pm 0{,}015$ & $0{,}835 \pm 0{,}002$ & 127,5 \\
+196,5 & $1{,}136 \pm 0{,}023$ & $1{,}163 \pm 0{,}003$ & 201,9 \\
+211,5 & $1{,}231 \pm 0{,}026$ & $1{,}276 \pm 0{,}008$ & 218,7 \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsubsection*{Épaisseur des parois}
+Au pied à coulisse, les parois minces de la coquille font de 0,33 à 0,65~mm, et le bord de l'ouverture s'épaissit jusqu'à 3~mm. Dans la reconstruction, la largeur à mi-hauteur des parois a été mesurée sur 14\,000 profils dans les coupes horizontales. Les parois coupées perpendiculairement donnent les 10~\% des profils qui sont sous 1,1~mm. Les parois paraissent donc environ deux fois plus épaisses qu'en vrai.
+
+\subsubsection*{Tension et courant}
+La Figure~\ref{fig:coupesUI} montre la même coupe pour trois tensions et trois courants, et la Figure~\ref{fig:cnr} donne le contraste sur bruit de tous les scans. À 10~kV, on ne voit pas du tout la coquille, seulement du bruit et des anneaux centrés sur l'axe. Le contraste sur bruit monte avec la tension jusqu'à 30~kV, puis il ne change presque plus. Avec le courant, il monte jusqu'à 0,25~mA, puis il reste presque le même jusqu'à 1~mA. Le scan de référence refait une deuxième fois donne 9,5 au lieu de 9,6. Cet écart de 0,1 entre deux scans identiques sert d'incertitude sur le contraste sur bruit.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.6\textwidth]{../figures/02_coupes_tension_courant.png}
+    \caption{Même coupe horizontale de la coquille pour trois tensions (à 1~mA) et trois courants (à 35~kV).}
+    \label{fig:coupesUI}
+\end{figure}
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.56\textwidth]{../figures/03_contraste_bruit.png}
+    \caption{Contraste sur bruit de la coupe en fonction de la tension (à 1~mA) et du courant (à 35~kV). L'incertitude de $\pm 0{,}1$ est plus petite que les points.}
+    \label{fig:cnr}
+\end{figure}
+
+Le bruit $\sigma_f$ baisse de 0,207 à 0,025~mm$^{-1}$ entre 0,01 et 0,1~mA, donc presque comme $1/I_t$. Par contre, le $\mu$ moyen de la coquille change aussi avec le courant: il passe de 0,170 à 0,100~mm$^{-1}$ entre 0,1~mA et 1~mA. Dans les projections, quand le courant est multiplié par 100 (de 0,01 à 1~mA), le signal derrière la boîte, sans la coquille, est multiplié par seulement 17. Et la fraction du signal qui passe à travers la coquille, qui reste à 0,34-0,35 jusqu'à 0,1~mA, monte à 0,53 à 1~mA.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsubsection*{Échelle}
+Pour le scan de référence, l'échelle tirée de la rondelle et de la règle donne la taille de la boîte à 0,5~\% près, ce qui est dans l'incertitude. Les mesures simples sont donc assez pour avoir les bonnes dimensions, à environ 1,5~\% près. Par contre, pour les autres distances $D_{OE}$, les distances qui expliquent les grossissements mesurés sont de 5 à 7~mm différentes de celles de la règle. C'est plus que les $\pm 3~\text{mm}$ estimés. Il faut passer la règle dans l'appareil et viser le centre du poteau à l'œil, donc une erreur de quelques millimètres est facile à faire. Comme le grossissement change vite avec $D_{OE}$ (équation~\ref{eq:dM}), une erreur de 6~mm donne déjà près de 3~\% d'erreur sur toutes les longueurs. La boîte, elle, est dans chaque scan, donc elle donne une échelle plus fiable que la règle.
+
+\subsubsection*{Résolution}
+Les parois minces de 0,33 à 0,65~mm paraissent faire environ 1,1~mm. Ce n'est pas une erreur d'échelle, puisque la boîte a la bonne taille: c'est le flou de l'image. Le plus gros morceau de ce flou vient de l'écran fluorescent et de la caméra, qui étalent un bord sur 1,05~mm (3,4~px de largeur à mi-hauteur sur la radiographie de la rondelle). Pour l'objet, ça fait 0,59~mm à $D_{OE} = 170~\text{mm}$. Le reste vient du filtre de la reconstruction, de la taille des voxels (0,25~mm) et de la taille de la source. Une paroi plus mince qu'environ 1~mm ne peut donc pas être mesurée avec ce montage, on voit seulement qu'elle est là. Rapprocher l'objet de la source augmente $M$ et diminue le flou de l'écran au niveau de l'objet (1,05~mm$/M$), mais augmente le flou de la source et donne un plus petit champ de vue.
+
+\subsubsection*{Tension}
+En dessous de 20~kV, presque aucun photon ne traverse la coquille et la boîte, et l'image est dominée par le bruit de la caméra. À 10~kV, l'énergie maximale des photons est 10~keV, et à cette énergie le carbonate de calcium de la coquille absorbe presque tout. En montant la tension, il y a plus de photons et ils passent mieux, donc le bruit baisse beaucoup. Le contraste baisse aussi, comme prévu par l'effet photoélectrique: le $\mu$ de la coquille passe de 0,42 à 0,10~mm$^{-1}$ entre 20~kV et 35~kV. Une partie de cette baisse vient aussi de la caméra, qui écrase les zones claires (voir plus bas). Entre 30 et 35~kV, les deux effets s'annulent presque, et le contraste sur bruit ne change plus.
+
+\subsubsection*{Courant et caméra}
+Selon l'équation~\ref{eq:bruit}, le bruit devrait baisser en $I_t^{-1/2}$. À bas courant, il baisse plutôt presque en $1/I_t$. Ça veut dire que le bruit vient surtout de la caméra elle-même et pas du nombre de photons. Ce bruit reste le même peu importe le signal, donc le bruit relatif baisse comme $1/I_t$. Au-dessus de 0,25~mA, la caméra ne répond plus de façon proportionnelle: le signal monte beaucoup moins vite que le courant, et les zones claires sont plus écrasées que les zones sombres. C'est pour ça que la fraction qui passe à travers la coquille semble monter de 0,35 à 0,53, et que le $\mu$ reconstruit baisse. Le contraste baisse alors en même temps que le bruit, et le contraste sur bruit arrête de monter. Au-dessus d'environ 0,25~mA, monter le courant n'améliore donc presque plus l'image, mais fait chauffer le tube.
+\subsubsection*{Améliorations}
+Il faudrait étalonner chaque scan avec un objet de taille connue placé à côté de l'objet scanné, plutôt que de compter sur la règle. La réponse de la caméra pourrait être mesurée avec la série de courants, puis corrigée dans les projections avant la reconstruction, ce qui rendrait les $\mu$ plus fiables. Aussi, plusieurs scans au même réglage donneraient une vraie incertitude sur le contraste sur bruit.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Une coquille a été scannée en tomographie avec un appareil à rayons X. Pour le premier objectif, monter la tension améliore l'image jusqu'à 30~kV, et monter le courant l'améliore jusqu'à environ 0,25~mA et plus que ça la caméra n'est plus proportionnelle. Rapprocher l'objet de la source grossit l'image et diminue le flou de l'écran, mais donne un plus petit champ de vue. Pour le deuxième objectif, une rondelle et une règle sont assez pour avoir les bonnes dimensions, mais seulement si la distance objet-écran est bien mesurée. Les parois de moins de 1~mm paraissent par contre plus épaisses, à cause du flou de l'écran. Une prochaine expérience pourrait étalonner chaque scan avec un objet de taille connue placé à côté de l'objet scanné. Une autre expérience intéressante pourrait consister à corriger la réponse de la caméra et ceci permettrait de mesurer de vrais coefficients d'atténuation.
+
+\renewcommand{\refname}{Bibliographie}
+\begin{small}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{0pt}
+
+\refsicitee{protocole}{%
+Département de physique, de génie physique et d'optique, Université Laval. \textit{GPH-3000, Travaux pratiques avancés: Rayons X, de la physique atomique et nucléaire à la tomographie}, protocole.}
+
+\refsicitee{leybold}{%
+LD Didactic. \textit{Tomodensitométrie (554 821)}, mode d'emploi, et \textit{Instruction sheet 554 800, X-ray apparatus}, 2014.}
+
+\refsicitee{hounsfield}{%
+Hounsfield, G.N. « Computerized transverse axial scanning (tomography): Part 1. Description of system ». \textit{British Journal of Radiology}, vol.~46, n\textsuperscript{o}~552, p.~1016-1022, 1973.}
+
+\refsicitee{bushberg}{%
+Bushberg, J.T., Seibert, J.A., Leidholdt, E.M. et Boone, J.M. \textit{The Essential Physics of Medical Imaging}, 3\textsuperscript{e} édition. Lippincott Williams \& Wilkins, Philadelphie, 2012.}
+
+\refsicitee{kak}{%
+Kak, A.C. et Slaney, M. \textit{Principles of Computerized Tomographic Imaging}. IEEE Press, New York, 1988.}
+
+\refsicitee{fdk}{%
+Feldkamp, L.A., Davis, L.C. et Kress, J.W. « Practical cone-beam algorithm ». \textit{Journal of the Optical Society of America A}, vol.~1, n\textsuperscript{o}~6, p.~612-619, 1984.}
+
+\refsicitee{kruth}{%
+Kruth, J.P., Bartscher, M., Carmignato, S., Schmitt, R., De Chiffre, L. et Weckenmann, A. « Computed tomography for dimensional metrology ». \textit{CIRP Annals}, vol.~60, n\textsuperscript{o}~2, p.~821-842, 2011.}
+
+\refsicitee{freeth}{%
+Freeth, T. et al. « Decoding the ancient Greek astronomical calculator known as the Antikythera Mechanism ». \textit{Nature}, vol.~444, p.~587-591, 2006.}
+
+\end{thebibliography}
+\end{small}
+
+\end{document}

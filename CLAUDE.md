@@ -67,6 +67,10 @@ qui priment sur les consignes standard ci-dessus :**
 
 ## Conventions de rédaction
 
+- Page couverture: la date à droite de l'en-tête est `Dernière modification
+  le \today`, jamais `Remis le \today` (`\today` est la date de compilation,
+  pas celle de la remise). Demandé par l'auteur le 28 novembre 2026.
+
 - Langue : français, registre scientifique standard (pas de québécois oral)
 - Nombres en mode math : virgule décimale (`icomma` ou `siunitx` avec
   `locale=FR`), jamais de notation calculatrice type `5E-3` — utiliser
@@ -209,6 +213,17 @@ Ce qui en ressort :
   l'arc, sans toucher l'arc, la normale ni le trajet. Si le même angle apparaît
   plusieurs fois (ex. angle critique à l'entrée et à la sortie), le dessiner et
   l'étiqueter à chaque endroit, de la même façon.
+- Rien ne se superpose dans un schéma ou une figure: aucun texte ne touche
+  ni ne croise une ligne, une cote, un trajet ou un autre texte, et aucune
+  ligne de rappel ne croise un trajet. Les étiquettes d'une cote du dessus
+  restent au-dessus de la cote du dessous avec de l'espace libre (prévoir
+  la hauteur du texte, qui ne suit pas `scale=`). Une étiquette d'objet qui
+  ne rentre pas entre deux traits se place là où il y a de la place (ex.
+  à côté de l'objet dans le faisceau), jamais par-dessus un trait. Rapport
+  rayons X, 27 novembre 2026: la cote $D_{SE}$ passait sur le haut des
+  étiquettes $D_{SO}$ et $D_{OE}$, et « boîte » était coupé par le bord du
+  faisceau. L'auteur a dû le signaler: vérifier chaque étiquette au zoom
+  avant de rendre la figure.
 - Toujours regarder le rendu (`pdftoppm`) après chaque modification d'un
   schéma, en zoomant sur les zones serrées.
 
@@ -556,6 +571,69 @@ ce qu'elle apprend sur son style. Relire ce journal avant de rédiger.
   « Vitesse, distance et fréquence pour les 10 passages. » Leçon: une
   légende de tableau nomme les grandeurs, les en-têtes de colonnes disent
   déjà lesquelles sont mesurées.
+- Rapport rayons X (26 novembre 2026): titre « Tomographie d'une coquille
+  d'escargot: réglages du tube et vraies dimensions » → « Tomographie d'une
+  coquille avec un appareil à rayons X », et « d'escargot » retiré partout.
+  L'équipe ne sait pas de quel animal vient la coquille. Leçons: ne pas
+  affirmer l'identité d'un objet qui n'a pas été vérifiée (dire « une
+  coquille »). Un titre simple qui dit ce qui a été fait, sans sous-titre
+  accrocheur après un deux-points.
+- Rapport rayons X (26 novembre 2026), résumé: le texte commençait par « La
+  coquille utilisée a des parois... ». L'auteur a refusé ce début parce que
+  le lecteur ne sait pas encore de quelle coquille ni de quel contexte on
+  parle. La première phrase est devenue « Dans ce laboratoire, une coquille
+  a été scannée en tomographie... », suivie des propriétés de la coquille.
+  Leçon: la première phrase du rapport pose le contexte (ce qui a été fait).
+  Ne jamais ouvrir avec « le/la X utilisé·e » ni avec une propriété d'un
+  objet qui n'a pas encore été présenté.
+- Rapport rayons X (26 novembre 2026): « appareil à rayons X
+  d'enseignement » → « appareil à rayons X » (partout), et « du tube » →
+  « du tube à rayons X » à la première mention. Leçons: couper un
+  qualificatif qui n'apporte rien au propos. Nommer un objet au complet la
+  première fois qu'il apparaît, avant d'utiliser sa forme courte.
+- Rapport rayons X (26 novembre 2026), résumé: « Ses parois font » → « Les
+  parois de la coquille font ». Leçon: renommer l'objet plutôt que d'utiliser
+  un possessif ou un pronom qui renvoie à la phrase d'avant (voir « Ne pas
+  avoir peur de la répétition »).
+- Rapport rayons X (26 novembre 2026), résumé: « monte de 0 à 10 kV
+  jusqu'à 9,6 à 35 kV, et de 1,3 à 0,01 mA jusqu'à 9,6 à 1 mA » → « passe
+  de 0 à 9,6 entre 10 kV et 35 kV et de 1,3 à 9,6 entre 0,01 mA et 1 mA ».
+  Leçon: pour une variation, donner les deux valeurs ensemble, puis
+  l'intervalle du réglage (« passe de A à B entre X et Y »). Ne pas
+  entrelacer chaque valeur avec son réglage.
+- Rapport rayons X (27 novembre 2026), schéma du montage: étiquette
+  « boîte » → « objet », et caméra ajoutée derrière l'écran. Leçons: dans
+  un schéma de principe, nommer le rôle de l'élément (l'objet scanné) et
+  pas son contenant. Dessiner toute la chaîne qui produit l'image, jusqu'au
+  capteur (la caméra qui filme l'écran).
+- Rapport rayons X (28 novembre 2026): légende « Schéma du montage vu de
+  haut. L'objet tourne autour de l'axe... » → « Schéma du montage vu de
+  côté. » Leçon: vérifier que la vue nommée correspond au dessin, et une
+  légende de schéma reste minimale.
+- Rapport rayons X (28 novembre 2026): numéros de séance et numéros de
+  position retirés partout (tableaux et texte). Les scans sont nommés par
+  ce qui les distingue (« scan de référence », « scan à 140 mm ») et les
+  positions par leur distance $D_{OE}$. Leçon: les numéros internes de
+  l'équipe (séance 1/2, position 1 à 4) n'ont aucun sens pour le lecteur.
+- Rapport rayons X (28 novembre 2026): « champ plat » retiré partout,
+  « aucun humain ne dirait champ plat ». Remplacé par ce qui a été fait
+  (« chaque image a été divisée par une image prise sans objet »).
+  Tableau 1: en-tête « Ce qui change » → « Variable », légende → « Liste
+  des scans. » (les 180 projections de 800 ms sont déjà dans le texte).
+  Leçons: pas de jargon de traitement d'image, décrire l'opération en mots
+  simples. Ne pas répéter dans une légende ce que le texte dit déjà.
+- Rapport rayons X (28 novembre 2026): scan de la deuxième séance (140 mm,
+  avec image sans objet) retiré du rapport. La répétabilité vient du scan de
+  référence refait une deuxième fois dans la même configuration, et on dit
+  que la coquille et la boîte n'ont pas bougé entre les scans. Leçon: un scan
+  fait dans une autre configuration, qui ne répond pas directement à un
+  objectif, ne va pas dans le rapport.
+- Rapport rayons X (28 novembre 2026): « rendu 3D » → « visualisation 3D »,
+  « voxels » → « pixels » quand on parle d'une coupe. Leçon: utiliser le mot
+  que les gens disent vraiment, et le bon mot pour l'objet (une coupe 2D a
+  des pixels). Toute affirmation physique doit être expliquée (ex. pourquoi
+  le bord mesuré de la rondelle se décale vers le métal), pas seulement
+  énoncée.
 - Rapport acoustique (19 novembre 2026): le règlement n° 39 de la CEE-ONU
   (Europe) ne s'applique pas à une voiture vendue au Québec. Au Canada, la
   norme 101 ne fixe aucune précision pour le compteur. Leçon: vérifier

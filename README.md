@@ -38,6 +38,9 @@ Chaque dossier de labo suit la même structure :
   intermédiaires de compilation sont ignorés par Git). Les figures utilisées
   dans le rapport sont référencées directement depuis `figures/` (chemin
   relatif, ex. `../figures/nom.png`), sans être dupliquées dans `rapport/`.
+  Dans l'en-tête de la page couverture, la date à droite s'écrit
+  `Dernière modification le \today` (et non `Remis le \today`), puisque
+  `\today` donne la date de compilation et pas celle de la remise.
 - `preparation/` et `cahier_de_lab/` : seulement pour les labos à venir
   (acoustique, rayons-x, laser-co2). Fiche de préparation et notes de la
   session de labo, en `.docx`.

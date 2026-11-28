@@ -51,3 +51,6 @@ cnd/figures/Encodeur_Bloc_Laser_6_3D.html
 # trop gros pour GitHub (limite de 100 Mo par fichier). Gardés en local seulement.
 *.ct3d
 rayons-x/data/**/Projections/
+
+# Rayons X: volumes reconstruits en Python (cache de calcul)
+rayons-x/scripts/cache/
