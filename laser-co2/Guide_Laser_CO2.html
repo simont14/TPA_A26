@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide du labo laser CO₂</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f4f5f9;
+  --sheet: #ffffff;
+  --ink: #1d2133;
+  --muted: #5a6072;
+  --rule: #d8dbe6;
+  --grid: #e7e9f0;
+  --plasma: #7448d0;
+  --plasma-soft: #ece6fa;
+  --beam: #c0392b;
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --plate: #e4f2b8;
+  --serif: "Sitka Heading", "Sitka Text", Cambria, Georgia, serif;
+  --sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #15171f;
+    --sheet: #1c1f2a;
+    --ink: #e9ebf2;
+    --muted: #a2a7b8;
+    --rule: #343849;
+    --grid: #2a2e3c;
+    --plasma: #a68bf0;
+    --plasma-soft: #2a2340;
+    --beam: #eb6263;
+    --s1: #338ced;
+    --s2: #e76624;
+    --s3: #00a888;
+    --plate: #4b5a22;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+}
+a { color: var(--plasma); }
+:focus-visible { outline: 3px solid var(--plasma); outline-offset: 2px; }
+
+/* --- Mise en page --- */
+.layout {
+  display: grid;
+  grid-template-columns: 250px minmax(0, 1fr);
+  max-width: 1240px;
+  margin: 0 auto;
+}
+nav.rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 32px 20px 32px 24px;
+  border-right: 1px solid var(--rule);
+  font-size: 14.5px;
+}
+nav.rail .brand {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+nav.rail .date { color: var(--muted); margin: 0 0 24px; }
+nav.rail ol { list-style: none; margin: 0; padding: 0; }
+nav.rail li { margin: 0; }
+nav.rail a {
+  display: block;
+  padding: 5px 10px;
+  border-left: 3px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+}
+nav.rail a:hover { background: var(--plasma-soft); }
+nav.rail a.on { border-left-color: var(--plasma); color: var(--plasma); }
+nav.rail .group { color: var(--muted); font-size: 13px; margin: 18px 0 4px 13px; }
+
+main { padding: 40px 48px 120px; min-width: 0; }
+.prose { max-width: 72ch; }
+section { margin: 0 0 72px; scroll-margin-top: 24px; }
+h1 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(34px, 4.6vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  max-width: 18ch;
+}
+h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 21px;
+  margin: 36px 0 10px;
+}
+p { margin: 0 0 14px; }
+.lede { font-size: 19px; color: var(--muted); max-width: 60ch; }
+.small { font-size: 14px; color: var(--muted); }
+.formula {
+  font-family: var(--serif);
+  font-size: 19px;
+  background: var(--sheet);
+  border-left: 3px solid var(--plasma);
+  padding: 10px 16px;
+  margin: 10px 0 14px;
+  max-width: 72ch;
+}
+.formula .where { display: block; font-family: var(--sans); font-size: 14.5px; color: var(--muted); margin-top: 4px; }
+figure { margin: 22px 0 28px; }
+figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; max-width: 72ch; }
+.panel {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+.wide { max-width: 980px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+@media (max-width: 1000px) {
+  .layout { grid-template-columns: 1fr; }
+  nav.rail { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--rule); }
+  main { padding: 28px 18px 80px; }
+  .two { grid-template-columns: 1fr; }
+}
+table.data { border-collapse: collapse; font-size: 14.5px; font-variant-numeric: tabular-nums; }
+table.data th, table.data td { border-bottom: 1px solid var(--rule); padding: 5px 12px; text-align: right; }
+table.data th { color: var(--muted); font-weight: 600; }
+table.data td:first-child, table.data th:first-child { text-align: left; }
+details { margin: 10px 0; }
+details summary { cursor: pointer; color: var(--plasma); }
+
+/* --- Héros --- */
+.hero { margin-bottom: 64px; }
+.hero svg { width: 100%; height: auto; display: block; }
+.hero .panel { padding: 10px 12px; }
+@keyframes glow { 0%, 100% { opacity: .85; } 40% { opacity: 1; } 55% { opacity: .7; } }
+.discharge { animation: glow 2.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .discharge { animation: none; } }
+
+/* --- Étapes du labo --- */
+.steps { list-style: none; padding: 0; margin: 18px 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; max-width: 980px; }
+.steps li { background: var(--sheet); border: 1px solid var(--rule); border-top: 4px solid var(--plasma); border-radius: 6px; padding: 10px 12px; font-size: 14px; }
+.steps li b { display: block; font-family: var(--serif); font-size: 22px; color: var(--plasma); font-weight: 600; }
+.steps li.opt { border-top-style: dashed; }
+@media (max-width: 1000px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+.part { border-left: 3px solid var(--plasma); padding: 2px 0 2px 20px; margin: 28px 0; max-width: 76ch; }
+.part h3 { margin-top: 0; }
+.part ol, .part ul { padding-left: 22px; margin: 0 0 12px; }
+.part li { margin-bottom: 4px; }
+.note { background: var(--plasma-soft); border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 15px; }
+
+/* --- Graphiques --- */
+.chart { position: relative; }
+.chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+.chart text { fill: var(--muted); font: 12px var(--sans); }
+.chart .axis-label { fill: var(--ink); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; margin: 0 0 6px; }
+.legend span::before { content: ""; display: inline-block; width: 14px; height: 3px; border-radius: 2px; background: var(--c); vertical-align: middle; margin-right: 6px; }
+.tip {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: var(--sheet); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(20, 20, 40, .14);
+  padding: 6px 10px; font-size: 13px; line-height: 1.45;
+  white-space: nowrap; display: none;
+}
+
+/* --- Widgets --- */
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 10px 0; }
+.controls label { font-size: 14.5px; }
+input[type=range] { accent-color: var(--plasma); width: 280px; max-width: 100%; }
+input.num {
+  width: 90px; padding: 5px 8px; font: inherit; font-size: 15px;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink);
+}
+select { font: inherit; font-size: 15px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink); }
+button.small-btn {
+  font: inherit; font-size: 14px; padding: 4px 10px; cursor: pointer;
+  border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); color: var(--ink);
+}
+button.small-btn:hover { border-color: var(--plasma); }
+.readout { font-variant-numeric: tabular-nums; font-size: 15px; }
+.readout b { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+.calc-out { display: grid; grid-template-columns: auto auto; gap: 4px 16px; font-variant-numeric: tabular-nums; margin-top: 10px; justify-content: start; }
+.calc-out span:nth-child(odd) { color: var(--muted); }
+.modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mode { text-align: center; font-size: 13.5px; }
+.mode canvas { width: 100%; aspect-ratio: 1; border-radius: 8px; display: block; border: 1px solid var(--rule); }
+.mode.cut { opacity: .32; }
+.mode .tag { display: block; color: var(--muted); }
+@media (max-width: 700px) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qa dt { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-top: 18px; }
+.qa dd { margin: 6px 0 0; }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav class="rail" aria-label="Sommaire">
+  <p class="brand">Laser CO₂</p>
+  <p class="date">GPH-3000, jeudi 3 décembre 2026</p>
+  <ol>
+    <li><a href="#apercu">Le labo en bref</a></li>
+    <li><a href="#securite">Sécurité</a></li>
+    <li class="group">Théorie</li>
+    <li><a href="#milieu">Le milieu actif</a></li>
+    <li><a href="#raies">Les raies P et R</a></li>
+    <li><a href="#decharge">La décharge</a></li>
+    <li><a href="#brewster">Fenêtres de Brewster</a></li>
+    <li><a href="#modes">Les modes transverses</a></li>
+    <li><a href="#reseau">Le réseau</a></li>
+    <li class="group">Pendant le labo</li>
+    <li><a href="#deroulement">Déroulement A à F</a></li>
+    <li><a href="#verif">Vérifications rapides</a></li>
+    <li class="group">Après</li>
+    <li><a href="#questions">Questions de préparation</a></li>
+    <li><a href="#rapport">Pour le rapport</a></li>
+  </ol>
+</nav>
+
+<main>
+
+<!-- ===================================================== HÉROS -->
+<header class="hero" id="haut">
+  <h1>Ce qu'il faut savoir pour le labo laser CO₂</h1>
+  <p class="lede">Un tube de gaz, une décharge électrique et deux miroirs donnent un faisceau de 20 W qu'on ne voit pas. Ce guide explique comment ça marche, ce qu'on va mesurer et dans quel ordre.</p>
+  <figure class="panel wide">
+    <svg viewBox="0 0 1000 370" role="img" aria-labelledby="montage-t">
+      <title id="montage-t">Schéma du montage du laser CO₂</title>
+      <defs>
+        <linearGradient id="plasmaGrad" x1="0" x2="1">
+          <stop offset="0" stop-color="#9b6cf0"/>
+          <stop offset=".5" stop-color="#c7a6ff"/>
+          <stop offset="1" stop-color="#9b6cf0"/>
+        </linearGradient>
+        <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--beam)"/>
+        </marker>
+        <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
+        </marker>
+      </defs>
+      <line x1="182" y1="30" x2="880" y2="30" stroke="var(--muted)" stroke-width="1.2" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+      <line x1="182" y1="24" x2="182" y2="70" stroke="var(--rule)"/>
+      <line x1="880" y1="24" x2="880" y2="110" stroke="var(--rule)"/>
+      <text x="320" y="22" text-anchor="middle" fill="var(--muted)" font-size="14">cavité, 120 cm</text>
+      <rect x="430" y="52" width="190" height="34" rx="6" fill="var(--sheet)" stroke="var(--plasma)" stroke-width="1.6"/>
+      <text x="525" y="74" text-anchor="middle" fill="var(--ink)" font-size="13">source HT + ballast 50 kΩ</text>
+      <path d="M301,138 V69 H430" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+      <path d="M749,138 V69 H620" fill="none" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="525" y="118" text-anchor="middle" fill="#4a8bb8" font-size="12">chemise d'eau de refroidissement</text>
+      <text x="186" y="88" text-anchor="middle" fill="var(--ink)" font-size="13">coupleur Ge</text>
+      <text x="186" y="104" text-anchor="middle" fill="var(--muted)" font-size="12">90 %, R2 = 10 m</text>
+      <path d="M182,120 Q172,170 182,220 L188,220 L188,120 z" fill="#b8c2d6" stroke="var(--ink)" stroke-width="1.2"/>
+      <line x1="170" y1="170" x2="78" y2="170" stroke="var(--beam)" stroke-width="3" stroke-dasharray="9 6" marker-end="url(#arrB)"/>
+      <text x="124" y="158" text-anchor="middle" fill="var(--beam)" font-size="13">10,6 µm</text>
+      <text x="124" y="194" text-anchor="middle" fill="var(--beam)" font-size="12">invisible</text>
+      <rect x="22" y="142" width="48" height="56" rx="6" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="46" y="218" text-anchor="middle" fill="var(--ink)" font-size="13">puissance-</text>
+      <text x="46" y="234" text-anchor="middle" fill="var(--ink)" font-size="13">mètre</text>
+      <line x1="190" y1="170" x2="874" y2="170" stroke="var(--beam)" stroke-width="1.6" stroke-dasharray="6 6" opacity=".7"/>
+      <rect x="252" y="132" width="546" height="76" rx="12" fill="none" stroke="#7fb3d5" stroke-width="2"/>
+      <rect x="262" y="148" width="526" height="44" rx="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4"/>
+      <rect class="discharge" x="300" y="154" width="450" height="32" rx="6" fill="url(#plasmaGrad)" opacity=".9"/>
+      <text x="525" y="176" text-anchor="middle" fill="#2b1a55" font-size="13">décharge, 87 cm</text>
+      <rect x="296" y="138" width="10" height="12" fill="var(--ink)"/>
+      <rect x="744" y="138" width="10" height="12" fill="var(--ink)"/>
+      <line x1="232" y1="138" x2="252" y2="202" stroke="var(--ink)" stroke-width="3"/>
+      <line x1="798" y1="138" x2="818" y2="202" stroke="var(--ink)" stroke-width="3"/>
+      <text x="236" y="226" text-anchor="middle" fill="var(--muted)" font-size="12">fenêtre KCl</text>
+      <text x="812" y="226" text-anchor="middle" fill="var(--muted)" font-size="12">fenêtre KCl</text>
+      <line x1="846" y1="142" x2="846" y2="162" stroke="var(--ink)" stroke-width="4"/>
+      <line x1="846" y1="178" x2="846" y2="198" stroke="var(--ink)" stroke-width="4"/>
+      <text x="846" y="134" text-anchor="middle" fill="var(--muted)" font-size="12">iris (E)</text>
+      <path d="M880,120 Q890,170 880,220 L874,220 L874,120 z" fill="#c9ced8" stroke="var(--ink)" stroke-width="1.2"/>
+      <text x="935" y="166" text-anchor="middle" fill="var(--ink)" font-size="13">réflecteur</text>
+      <text x="935" y="182" text-anchor="middle" fill="var(--muted)" font-size="12">R1 = 1,83 m</text>
+      <path d="M320,208 V290 H150" fill="none" stroke="var(--s3)" stroke-width="2"/>
+      <path d="M730,208 V290 H900" fill="none" stroke="var(--s3)" stroke-width="2" marker-end="url(#arrG)"/>
+      <rect x="110" y="276" width="40" height="64" rx="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.4"/>
+      <text x="130" y="358" text-anchor="middle" fill="var(--ink)" font-size="12">bonbonne</text>
+      <circle cx="235" cy="290" r="8" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="235" y="316" text-anchor="middle" fill="var(--muted)" font-size="12">valve à pointeau</text>
+      <circle cx="815" cy="290" r="12" fill="var(--sheet)" stroke="var(--ink)" stroke-width="1.3"/>
+      <path d="M815,290 L823,283" stroke="var(--ink)" stroke-width="1.3"/>
+      <text x="815" y="320" text-anchor="middle" fill="var(--muted)" font-size="12">manomètre</text>
+      <text x="940" y="294" text-anchor="middle" fill="var(--ink)" font-size="13">pompe</text>
+      <text x="525" y="316" text-anchor="middle" fill="var(--s3)" font-size="13">le gaz circule tout le temps (12 % CO₂, 12 % N₂, 76 % He)</text>
+    </svg>
+    <figcaption>Le montage vu de côté (pas à l'échelle). Le faisceau sort à gauche. À la partie F, le réflecteur de droite est remplacé par un réseau.</figcaption>
+  </figure>
+</header>
+
+<!-- ===================================================== APERÇU -->
+<section id="apercu">
+  <h2>Le labo en bref</h2>
+  <div class="prose">
+    <p>Il y a deux objectifs. Premièrement, comprendre comment le laser marche en mesurant sa décharge et sa puissance quand on change le courant et la pression du gaz. Deuxièmement, regarder la forme du faisceau (les modes) et faire marcher le laser sur une seule raie à la fois avec un réseau.</p>
+    <p>Tout se fait le 3 décembre, en une seule séance. Les parties A à D sont des mesures répétitives et vont vite une fois qu'on a le rythme. Il faut garder du temps pour F, qui demande de la patience.</p>
+  </div>
+  <ol class="steps">
+    <li><b>A</b>Pression optimale à 35 mA</li>
+    <li><b>B</b>Courant à pression constante</li>
+    <li><b>C</b>Pression à courant constant</li>
+    <li><b>D</b>Tension d'amorce</li>
+    <li class="opt"><b>E</b>Modes transverses (si l'auxiliaire le permet)</li>
+    <li><b>F</b>Réseau et raies uniques</li>
+  </ol>
+  <p class="small prose">Chaque partie a sa page dans le cahier de lab (<a href="cahier_de_lab/Cahier_de_Lab_Laser_CO2.docx">Cahier_de_Lab_Laser_CO2.docx</a>). Le détail de chaque partie est plus bas, dans <a href="#deroulement">Déroulement A à F</a>.</p>
+</section>
+
+<!-- ===================================================== SÉCURITÉ -->
+<section id="securite">
+  <h2>Sécurité</h2>
+  <div class="prose">
+    <p>C'est un laser de classe 4. Le faisceau fait jusqu'à 20 W dans l'infrarouge, donc on ne le voit pas et il brûle la peau et les yeux, même par une réflexion sur un objet brillant.</p>
+    <ul>
+      <li>Porter les lunettes pour 10,6 µm (densité optique d'au moins 4) tout le temps.</li>
+      <li>Enlever montre, bagues et bijoux avant de commencer.</li>
+      <li>Ne jamais mettre la main ou un objet qui réfléchit dans le trajet du faisceau, et ne pas modifier le montage.</li>
+      <li>Ne pas toucher aux câbles haute tension. La source monte jusqu'à 15 kV.</li>
+      <li>Appuyer sur HV OFF avant d'enlever ou de remettre le puissance-mètre.</li>
+      <li>Monter le courant lentement, et le redescendre sous 30 mA avant de fermer la source.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===================================================== MILIEU ACTIF -->
+<section id="milieu">
+  <h2>Le milieu actif</h2>
+  <div class="prose">
+    <p>Le gaz dans le tube est un mélange de 12 % de CO₂, 12 % de N₂ et 76 % d'hélium, à une pression de 10 à 45 mbar. Chaque gaz a un rôle.</p>
+    <p>La décharge électrique accélère des électrons qui frappent les molécules de N₂ et les font vibrer (niveau v = 1). Ce niveau du N₂ a presque la même énergie que le niveau 00°1 du CO₂, alors quand une molécule de N₂ frappe une molécule de CO₂, l'énergie passe facilement de l'une à l'autre. C'est comme ça que le niveau du haut du laser se remplit.</p>
+    <p>Le laser émet quand le CO₂ descend de 00°1 vers 10°0 (autour de 10,6 µm) ou vers 02°0 (autour de 9,6 µm). Ensuite, il faut vider le niveau du bas pour garder l'inversion de population. C'est le rôle de l'hélium, qui ramène le CO₂ au niveau de base par collisions et qui refroidit le gaz.</p>
+  </div>
+  <figure class="panel wide">
+    <svg id="energy" viewBox="0 0 900 400" role="img" aria-labelledby="energy-t"><title id="energy-t">Diagramme des niveaux d'énergie du N₂ et du CO₂</title></svg>
+    <figcaption>Niveaux de vibration du N₂ et du CO₂ (énergies en cm⁻¹). Les flèches de couleur sont les deux transitions laser.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Les noms 00°1, 10°0 et 02°0 viennent des trois façons dont la molécule de CO₂ peut vibrer. Le premier chiffre compte les vibrations symétriques, le deuxième les flexions, et le dernier les vibrations antisymétriques.</p>
+  </div>
+  <figure class="panel wide">
+    <svg id="vib" viewBox="0 0 900 170" role="img" aria-labelledby="vib-t"><title id="vib-t">Les trois modes de vibration du CO₂</title></svg>
+    <figcaption>Les trois modes de vibration du CO₂. Le niveau du haut du laser, 00°1, est une vibration antisymétrique.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Le rendement maximum possible se voit sur le diagramme. L'énergie mise dans le niveau 00°1 vaut 2349 cm⁻¹, et le photon emporte 944 cm⁻¹. Au mieux, environ 40 % de l'énergie de vibration sort en lumière. En vrai, le laser en entier est beaucoup moins efficace, parce que la décharge perd de l'énergie de plein d'autres façons. On mesurera cette efficacité aux parties A et B.</p>
+  </div>
+</section>
+
+<!-- ===================================================== RAIES -->
+<section id="raies">
+  <h2>Les raies P et R</h2>
+  <div class="prose">
+    <p>Une molécule de CO₂ vibre, mais elle tourne aussi. Chaque niveau de vibration est donc séparé en plein de sous-niveaux de rotation, numérotés par J. Quand la molécule descend de 00°1 vers 10°0, elle change aussi de J, de +1 ou de −1. C'est pour ça qu'on n'a pas une seule raie à 10,6 µm, mais une série de raies très proches.</p>
+    <p>Le nom d'une raie donne le J du niveau du bas. P(20) veut dire que la molécule finit sur J = 20 et qu'elle venait de J = 19. R(20) veut dire qu'elle finit sur J = 20 et qu'elle venait de J = 21. Les raies R ont donc un peu plus d'énergie, donc une longueur d'onde plus courte. Pour une raison de symétrie, le niveau 00°1 a seulement des J impairs et le niveau 10°0 seulement des J pairs, d'où les raies P(18), P(20), P(22) et ainsi de suite.</p>
+  </div>
+  <figure class="panel" style="max-width: 640px">
+    <svg id="ladder" viewBox="0 0 600 275" role="img" aria-labelledby="ladder-t"><title id="ladder-t">Sous-niveaux de rotation et raies P(20) et R(20)</title></svg>
+    <figcaption>Sous-niveaux de rotation des deux niveaux de vibration (écarts exagérés). P(20) part de J = 19, R(20) part de J = 21, et les deux finissent sur J = 20.</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Le graphique ci-dessous montre toutes les raies de la bande à 10,6 µm. La hauteur donne le gain relatif, estimé avec le nombre de molécules sur chaque J du haut à 400 K. Le maximum tombe autour de J = 19 en haut, ce qui explique pourquoi P(20) est la raie la plus forte et pourquoi on parle d'un laser à 10,6 µm. Passer la souris sur une raie donne sa longueur d'onde et l'angle du réseau qui la sélectionne (partie F).</p>
+  </div>
+  <figure class="panel wide">
+    <div class="legend" id="spec-legend"></div>
+    <div class="chart" id="spectrum"></div>
+    <figcaption>Raies de la bande 00°1 → 10°0. Gain relatif estimé, calculé à partir des constantes de rotation du CO₂.</figcaption>
+    <details>
+      <summary>Voir le tableau de toutes les raies (λ et angle attendu du réseau)</summary>
+      <div id="line-table"></div>
+    </details>
+  </figure>
+  <div class="prose">
+    <p>Deux choses à retenir pour la partie F. Premièrement, les raies R sont plus serrées que les raies P, donc il faut tourner le réseau encore moins pour passer de l'une à l'autre. Deuxièmement, les raies aux deux bouts d'une branche ont peu de gain, donc le laser sera plus faible et peut s'éteindre.</p>
+  </div>
+</section>
+
+<!-- ===================================================== DÉCHARGE -->
+<section id="decharge">
+  <h2>La décharge</h2>
+  <div class="prose">
+    <p>Le gaz ne conduit pas l'électricité tant qu'il n'est pas ionisé. Il faut une tension minimale, la tension d'amorce, pour arracher les premiers électrons et créer un plasma. Cette tension dépend de la pression (loi de Paschen), c'est ce qu'on mesure à la partie D.</p>
+    <p>Une fois la décharge partie, quelque chose de contre-intuitif se passe: plus le courant monte, plus la tension aux bornes du tube baisse. Plus de courant veut dire plus d'électrons, donc plus de molécules ionisées, donc un gaz qui conduit mieux. On dit que la décharge a une résistance négative.</p>
+    <p>Sans protection, le courant monterait sans arrêt. C'est pour ça qu'il y a une résistance de 50 kΩ (le ballast) entre la source et le tube. La source affiche VS, et la tension sur le tube, VD, est mesurée avec la sonde haute tension.</p>
+  </div>
+  <div class="formula">V<sub>D</sub> = V<sub>S</sub> − 50 kΩ · I
+    <span class="where">À 35 mA, le ballast prend 1,75 kV. C'est une bonne façon de vérifier les lectures pendant le labo (voir <a href="#verif">Vérifications rapides</a>).</span></div>
+  <div class="prose">
+    <p>Au-delà d'un certain courant I<sub>C</sub>, l'admittance Y = I/V<sub>D</sub> monte en ligne droite avec le courant. Ça veut dire que V<sub>D</sub> tend vers une valeur limite V<sub>∞</sub> quand le courant devient grand. Plus la pression est haute, plus il faut de tension.</p>
+  </div>
+  <div class="formula">Y = I / V<sub>D</sub> = (I − I<sub>C</sub>) / V<sub>∞</sub> + I<sub>C</sub> / V<sub>C</sub>
+    <span class="where">La pente de Y en fonction de I donne 1/V<sub>∞</sub>. On fera cette régression pour le rapport.</span></div>
+  <figure class="panel wide">
+    <div class="legend" id="vi-legend"></div>
+    <div class="chart" id="vi"></div>
+    <figcaption>Forme attendue de V<sub>D</sub> en fonction de I pour trois pressions. Les valeurs sont inventées pour montrer la tendance, il n'y a donc pas de chiffres sur les axes.</figcaption>
+  </figure>
+  <h3>Puissance et efficacité</h3>
+  <div class="prose">
+    <p>La puissance électrique donnée au gaz est P<sub>D</sub> = V<sub>D</sub>·I, quelques centaines de watts à 35 mA. Le laser en sort au plus 20 W. L'efficacité est le rapport des deux.</p>
+  </div>
+  <div class="formula">η = P<sub>L</sub> / P<sub>D</sub> = P<sub>L</sub> / (V<sub>D</sub> · I)</div>
+  <div class="prose">
+    <p>Les deux graphiques suivants montrent la forme à laquelle on s'attend (ce sont les questions 1 et 2 de la préparation). Avec le courant, il n'y a rien sous un seuil, puis la puissance monte et finit par plafonner parce que le gaz chauffe. Avec la pression, il y a un optimum: trop peu de gaz donne peu de molécules pour amplifier, et trop de gaz donne trop de collisions qui vident le niveau du haut et une décharge moins stable.</p>
+  </div>
+  <div class="two wide">
+    <figure class="panel"><div class="chart" id="pi"></div><figcaption>Forme attendue de P<sub>L</sub> en fonction du courant, à pression fixe.</figcaption></figure>
+    <figure class="panel"><div class="chart" id="pp"></div><figcaption>Forme attendue de P<sub>L</sub> en fonction de la pression, à courant fixe.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ===================================================== BREWSTER -->
+<section id="brewster">
+  <h2>Fenêtres de Brewster et polarisation</h2>
+  <div class="prose">
+    <p>Les deux fenêtres en KCl au bout du tube sont penchées. Ce n'est pas un hasard: à l'angle de Brewster, la lumière polarisée dans le plan d'incidence (polarisation p) traverse la fenêtre sans aucune réflexion. L'autre polarisation (s) perd une partie de sa puissance à chaque surface.</p>
+    <p>Comme la lumière fait des centaines d'allers-retours dans la cavité et traverse quatre surfaces à chaque aller-retour, la polarisation s a trop de pertes pour osciller. Le faisceau qui sort est donc polarisé linéairement, sans qu'on ait ajouté de polariseur.</p>
+  </div>
+  <div class="formula">tan θ<sub>B</sub> = n &nbsp;&nbsp;avec n = 1,49 pour le KCl à 10,6 µm, donc θ<sub>B</sub> ≈ 56°</div>
+  <figure class="panel wide">
+    <div class="legend" id="br-legend"></div>
+    <div class="chart" id="br"></div>
+    <figcaption>Réflexion sur une surface de KCl (n = 1,49) en fonction de l'angle d'incidence, pour les deux polarisations.</figcaption>
+  </figure>
+  <p class="prose" id="br-text"></p>
+</section>
+
+<!-- ===================================================== MODES -->
+<section id="modes">
+  <h2>Les modes transverses</h2>
+  <div class="prose">
+    <p>La lumière qui fait des allers-retours entre deux miroirs ne peut avoir que certaines formes, qu'on appelle des modes. Le plus simple, le TEM00, est une tache ronde gaussienne. Sa taille w est le rayon où l'intensité tombe à 1/e² du centre. Dans ce laser, w<sub>0</sub> = 1,73 mm à l'endroit le plus étroit.</p>
+    <p>Les autres modes, TEM<sub>pM</sub>, ont des anneaux et des lobes. L'indice p compte les anneaux sombres et M compte les paires de lobes autour du centre. Plus l'ordre est grand, plus le mode est large.</p>
+  </div>
+  <div class="formula">σ = w · √(2p + M + 1)
+    <span class="where">σ est le rayon d'un mode. Pour le TEM00, σ = w. Le diamètre attendu est 2σ.</span></div>
+  <div class="prose">
+    <p>Pour choisir un mode, on met un iris dans la cavité. Un mode plus large que l'iris perd trop de puissance à chaque passage et ne peut pas osciller. Avec l'iris de 4,4 mm, seul le TEM00 passe. Avec un plus gros iris, plusieurs modes passent en même temps et la tache est un mélange. Déplacer le curseur pour voir quels modes passent.</p>
+  </div>
+  <figure class="panel wide">
+    <div class="controls">
+      <label for="iris">Diamètre de l'iris</label>
+      <input type="range" id="iris" min="3" max="10" step="0.1" value="4.4">
+      <span class="readout"><b id="iris-val">4,4</b> mm</span>
+      <button class="small-btn" data-iris="4.4">4,4 mm</button>
+      <button class="small-btn" data-iris="6">6 mm</button>
+      <button class="small-btn" data-iris="9">9 mm</button>
+      <label><input type="checkbox" id="plateview"> Voir comme sur la plaque thermosensible</label>
+    </div>
+    <div class="modes" id="modes-grid"></div>
+    <figcaption>Forme des modes TEM<sub>pM</sub> à la même échelle (12 mm de côté). Le cercle est l'iris. Un mode pâle est trop large pour passer (2σ plus grand que l'iris).</figcaption>
+  </figure>
+  <div class="prose">
+    <p>Sur la plaque thermosensible, la plaque brille sous la lampe UV, et là où le faisceau chauffe, elle brille moins. La tache apparaît donc en sombre sur un fond clair. Attention aussi: la plaque est au bout du banc, loin de la taille minimale. Le faisceau s'est ouvert, donc la tache sera plus grande que les diamètres du tableau.</p>
+  </div>
+</section>
+
+<!-- ===================================================== RÉSEAU -->
+<section id="reseau">
+  <h2>Le réseau et les raies uniques</h2>
+  <div class="prose">
+    <p>Avec deux miroirs, le laser oscille sur la raie qui a le plus de gain (souvent P(20)), ou sur plusieurs raies à la fois. Pour en choisir une, on remplace le réflecteur par un réseau de 135 traits/mm. Le réseau renvoie dans la cavité une seule longueur d'onde, celle qui revient exactement sur elle-même. C'est le montage Littrow.</p>
+  </div>
+  <div class="formula">λ = 2d · cos θ
+    <span class="where">d = 1/135 mm = 7,407 µm est le pas du réseau, θ est l'angle entre le plan du réseau et l'axe du laser.</span></div>
+  <div class="prose">
+    <p>Le laser oscille alors sur la raie la plus proche de cette longueur d'onde. En tournant le réseau, on passe d'une raie à l'autre. Comme les raies sont très proches, il suffit de quelques minutes d'arc (1° = 60′). Le réseau renvoie aussi une partie du faisceau à l'ordre 0, comme un miroir. Ce faisceau part sur le côté et doit finir dans un absorbeur.</p>
+  </div>
+  <figure class="panel wide">
+    <div class="controls">
+      <label for="theta">Angle du réseau θ</label>
+      <input type="range" id="theta" min="42" max="48" step="0.005" value="44.366">
+      <button class="small-btn" id="tminus">− 1′</button>
+      <button class="small-btn" id="tplus">+ 1′</button>
+    </div>
+    <div class="two">
+      <svg id="littrow" viewBox="0 0 420 260" role="img" aria-labelledby="littrow-t"><title id="littrow-t">Réseau en montage Littrow</title></svg>
+      <div class="readout" id="grating-read"></div>
+    </div>
+    <div class="chart" id="spectrum2" style="margin-top:10px"></div>
+    <figcaption>À gauche, le réseau vu de dessus (angles exagérés). En bas, la raie sélectionnée dans la bande à 10,6 µm.</figcaption>
+  </figure>
+  <h3>Le décalage Δθ</h3>
+  <div class="prose">
+    <p>L'angle qu'on lit sur le support du réseau est mesuré par rapport à sa base, qui n'est probablement pas parfaitement alignée avec le tube. La première raie qu'on voit sur l'analyseur sert à trouver ce décalage. On calcule l'angle attendu pour cette raie, et la différence avec l'angle lu donne Δθ.</p>
+  </div>
+  <div class="formula">Δθ = θ<sub>mesuré</sub> − θ<sub>attendu</sub> &nbsp;&nbsp;et ensuite &nbsp;&nbsp;θ<sub>corrigé</sub> = θ<sub>mesuré</sub> − Δθ</div>
+  <div class="panel wide">
+    <p style="margin-top:0"><b>Calculateur Δθ</b>, à utiliser pendant le labo. Les valeurs déjà inscrites sont un exemple.</p>
+    <div class="controls">
+      <label>Raie vue <select id="dt-line"></select></label>
+      <label>θ lu <input class="num" id="dt-d" inputmode="numeric" value="44" aria-label="degrés">°</label>
+      <input class="num" id="dt-m" inputmode="numeric" value="25" aria-label="minutes">′
+      <input class="num" id="dt-s" inputmode="decimal" value="10" aria-label="secondes">″
+    </div>
+    <div class="controls">
+      <label>Raie visée <select id="dt-target"></select></label>
+    </div>
+    <div class="calc-out" id="dt-out"></div>
+  </div>
+</section>
+
+<!-- ===================================================== DÉROULEMENT -->
+<section id="deroulement">
+  <h2>Déroulement A à F</h2>
+  <div class="prose">
+    <p>Avant de commencer, l'auxiliaire fait le vide dans le tube, ouvre le gaz jusqu'à 20 mbar, vérifie l'eau de refroidissement et allume la source. Il faut noter une fois l'incertitude de lecture de chaque appareil (manomètre, VS, I, VD et puissance-mètre).</p>
+  </div>
+
+  <div class="part">
+    <h3>A. Pression optimale (I = 35 mA)</h3>
+    <p>Le but est de trouver la pression qui donne le plus de puissance.</p>
+    <ol>
+      <li>HV ON, puis monter le courant lentement. La décharge s'allume toute seule, la tension s'ajuste d'elle-même.</li>
+      <li>Monter jusqu'à 35 mA.</li>
+      <li>Changer la pression de 10 à 45 mbar par sauts de 5 mbar avec la valve à pointeau. À chaque pression, noter VS, VD et PL.</li>
+    </ol>
+    <p>À regarder: la décharge devrait être uniforme et violette à lilas. Si elle est striée (zones claires et sombres), le gain n'est pas le même partout dans le tube. Le noter.</p>
+  </div>
+
+  <div class="part">
+    <h3>B. Courant à pression constante</h3>
+    <p>Le but est de voir comment la tension et la puissance changent avec le courant, et de trouver le seuil.</p>
+    <ol>
+      <li>Se mettre à la pression optimale trouvée en A.</li>
+      <li>Descendre le courant de 35 mA par sauts de 5 mA en notant VD et PL, tant que la décharge reste stable.</li>
+      <li>Revenir au dernier courant stable et descendre par sauts de 0,5 mA pour trouver le seuil, où le laser s'éteint ou la décharge devient instable.</li>
+      <li>Refaire pour deux autres pressions, qui donnent environ 75 % et 90 % de la puissance max. Les faire valider par l'auxiliaire.</li>
+    </ol>
+    <p class="note">C'est avec ces mesures qu'on tracera V<sub>D</sub>(I), l'admittance, l'efficacité et le seuil en fonction de la pression. Les points près du seuil servent aussi à la relation g = γI du rapport.</p>
+  </div>
+
+  <div class="part">
+    <h3>C. Pression à courant constant</h3>
+    <p>Même balayage de pression qu'en A (de 10 à 45 mbar), mais pour deux autres courants choisis avec l'auxiliaire. Noter VD et PL. Ça donne une famille de courbes PL(p).</p>
+  </div>
+
+  <div class="part">
+    <h3>D. Tension d'amorce</h3>
+    <p>Pour trois pressions, partir de zéro et monter le courant lentement. Noter la tension à laquelle la décharge démarre. Pour certaines pressions, le laser peut passer en régime pulsé avant de s'éteindre. Le noter si ça arrive.</p>
+  </div>
+
+  <div class="part">
+    <h3>E. Modes transverses (si l'auxiliaire le permet)</h3>
+    <ol>
+      <li>Laser à environ 75 % de la puissance max, 10 W au plus pour ne pas brûler la plaque.</li>
+      <li>Mettre l'iris de 4,4 mm entre le réflecteur et la fenêtre, puis le déplacer avec les vis pour avoir le plus de puissance. En le décalant de côté, la puissance baisse des deux côtés.</li>
+      <li>HV OFF, enlever le puissance-mètre, rallumer, et regarder la tache sur la plaque #3 sous la lampe UV. Prendre une photo ou faire un dessin, et estimer le diamètre.</li>
+      <li>Refaire à une puissance plus haute. La taille du TEM00 ne devrait pas changer, puisqu'elle dépend seulement des miroirs.</li>
+      <li>Refaire avec l'iris de 6 mm, celui de 9 mm et sans iris. On verra probablement des mélanges de modes.</li>
+    </ol>
+  </div>
+
+  <div class="part">
+    <h3>F. Réseau et raies uniques</h3>
+    <ol>
+      <li>L'auxiliaire remplace le réflecteur par le réseau et le règle pour avoir 5 à 10 W.</li>
+      <li>Noter la puissance et lire θ sur le support (degrés, minutes, secondes).</li>
+      <li>HV OFF, enlever le puissance-mètre, mettre l'écran de protection, rallumer. Lire la raie sur la réglette de l'analyseur: le J, la branche (P ou R) et la bande.</li>
+      <li>Calculer Δθ avec le <a href="#reseau">calculateur</a>.</li>
+      <li>Branche P (θ de 42,1° à 45,1°): tourner le réseau très peu à la fois jusqu'aux deux bouts de la branche, en notant θ, la raie et PL.</li>
+      <li>Revenir à P(20). Prédire θ pour R(20) avec Δθ et demander à l'auxiliaire de tourner le réseau. Balayer la branche R (θ de 45,7° à 47,3°).</li>
+    </ol>
+    <p class="note">À chaque raie, il faut souvent réajuster un peu l'inclinaison du réseau pour retrouver le maximum de puissance. Les raies R sont plus serrées, donc il faut y aller encore plus doucement.</p>
+  </div>
+</section>
+
+<!-- ===================================================== VÉRIFICATIONS -->
+<section id="verif">
+  <h2>Vérifications rapides</h2>
+  <div class="prose"><p>Deux petits calculs à faire pendant le labo pour repérer tout de suite une lecture bizarre.</p></div>
+  <div class="two wide">
+    <div class="panel">
+      <p style="margin-top:0"><b>Tension et efficacité</b></p>
+      <div class="controls">
+        <label>VS <input class="num" id="v-vs" inputmode="decimal" value="12"> kV</label>
+        <label>I <input class="num" id="v-i" inputmode="decimal" value="35"> mA</label>
+      </div>
+      <div class="controls">
+        <label>VD lue <input class="num" id="v-vd" inputmode="decimal" value="10,2"> kV</label>
+        <label>PL <input class="num" id="v-pl" inputmode="decimal" value="15"> W</label>
+      </div>
+      <div class="calc-out" id="v-out"></div>
+    </div>
+    <div class="panel">
+      <p style="margin-top:0"><b>Gain et inversion</b> (pour le rapport)</p>
+      <div class="controls">
+        <label>PL <input class="num" id="g-pl" inputmode="decimal" value="15"> W</label>
+        <label>p <input class="num" id="g-p" inputmode="decimal" value="20"> mbar</label>
+      </div>
+      <div class="controls">
+        <label>Mode <select id="g-mode"></select></label>
+      </div>
+      <div class="calc-out" id="g-out"></div>
+    </div>
+  </div>
+  <p class="small prose" style="margin-top:12px">Les valeurs déjà inscrites sont des exemples. Le calcul du gain utilise g = (T + P<sub>L</sub>/P<sub>s</sub>)/l avec T = 0,10 (coupleur de 90 %) et l = 87 cm, puis N = g/σ avec σ = 2×10⁻¹⁸ cm², et n<sub>total</sub> = 7,25×10¹⁸ p/T avec T = 400 K. P<sub>s</sub> dépend du mode (tableau de l'annexe IV du protocole).</p>
+</section>
+
+<!-- ===================================================== QUESTIONS -->
+<section id="questions">
+  <h2>Questions de préparation</h2>
+  <div class="prose">
+    <p>Le protocole demande de répondre à ces questions avant le labo. Ce sont des hypothèses, à vérifier pendant le labo et à discuter dans le rapport.</p>
+    <dl class="qa">
+      <dt>1. À quelle forme de courbe puissance-pression s'attendre?</dt>
+      <dd>Une courbe en cloche avec un optimum. À basse pression, il y a peu de molécules pour amplifier. À haute pression, les collisions vident le niveau du haut, l'énergie des électrons baisse (le rapport E/p diminue) et la décharge devient moins stable.</dd>
+      <dt>2. À quelle forme de courbe puissance-courant s'attendre?</dt>
+      <dd>Rien sous le courant de seuil, puis une montée presque linéaire, qui ralentit à haut courant. Plus de courant chauffe le gaz, ce qui remplit le niveau du bas (10°0) et réduit l'inversion. Les électrons brisent aussi des molécules de CO₂ en CO et O.</dd>
+      <dt>3. Pourquoi les fenêtres sont-elles à l'angle de Brewster?</dt>
+      <dd>Pour que la polarisation p passe sans perte par réflexion. La polarisation s a des pertes à chaque surface, elle n'oscille pas, et le faisceau sort polarisé linéairement. Voir <a href="#brewster">Fenêtres de Brewster</a>.</dd>
+      <dt>4. Comment rendre visibles plus d'un mode à la fois?</dt>
+      <dd>Utiliser un iris plus grand ou pas d'iris, pour que plusieurs modes aient peu de pertes. Décaler l'iris de l'axe ou changer la puissance change aussi quels modes dominent. La plaque montre la somme des modes présents.</dd>
+    </dl>
+    <h3>Points à discuter avec l'auxiliaire</h3>
+    <dl class="qa">
+      <dt>Dimensions du laser</dt>
+      <dd>Cavité de 120 cm, décharge de 87 cm, tube de 17 mm de diamètre intérieur, fenêtres de KCl de 6 mm d'épaisseur.</dd>
+      <dt>Conditions pour qu'un laser marche</dt>
+      <dd>Il faut une inversion de population et un gain par aller-retour plus grand que les pertes (coupleur, fenêtres, miroirs). Le seuil est le point où gain et pertes sont égaux.</dd>
+      <dt>Avantages et désavantages du flot continu</dt>
+      <dd>Le gaz neuf remplace le CO₂ brisé par la décharge et emporte la chaleur, donc la puissance reste stable. Par contre, il faut une pompe et une bonbonne, et on consomme du gaz.</dd>
+      <dt>Degrés de liberté du CO₂</dt>
+      <dd>Trois atomes donnent 9 degrés de liberté: 3 de translation, 2 de rotation (la molécule est linéaire) et 4 de vibration (symétrique, deux flexions et antisymétrique).</dd>
+      <dt>Énergie des niveaux</dt>
+      <dd>Le niveau 00°1 est à environ 0,29 eV (2349 cm⁻¹) et le photon à 10,6 µm vaut 0,117 eV. L'écart entre deux raies voisines est d'environ 2 cm⁻¹, soit environ 0,02 µm, ce qui vient des niveaux de rotation (constante B ≈ 0,39 cm⁻¹).</dd>
+      <dt>Pourquoi refroidir</dt>
+      <dd>Le niveau du bas, 10°0, est seulement à 1388 cm⁻¹ du niveau de base. Si le gaz chauffe, il se remplit tout seul par agitation thermique, et l'inversion disparaît. Passer de 300 K à 500 K multiplie sa population par environ 14.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- ===================================================== RAPPORT -->
+<section id="rapport">
+  <h2>Pour le rapport</h2>
+  <div class="prose">
+    <p>Ce qu'on fera avec les données, pour savoir ce qui est important de bien mesurer.</p>
+    <ul>
+      <li>V<sub>D</sub> en fonction de I pour chaque pression (B), et l'admittance Y = I/V<sub>D</sub> en fonction de I. La régression donne V<sub>∞</sub>, à comparer entre les pressions.</li>
+      <li>P<sub>L</sub> en fonction de p (A et C) et en fonction de I (B), avec les conditions optimales.</li>
+      <li>L'efficacité P<sub>L</sub>/P<sub>D</sub> en fonction de I, et P<sub>L</sub> et l'efficacité en fonction de V<sub>D</sub>/p.</li>
+      <li>Le courant de seuil en fonction de la pression.</li>
+      <li>Le coefficient de gain g à la puissance max, le paramètre γ de g = γI près du seuil, et la densité de molécules inversées.</li>
+      <li>La tension d'amorce en fonction de p, avec la loi de Paschen (optionnel).</li>
+      <li>Le tableau des modes vus avec chaque iris et leur taille comparée à 2σ.</li>
+      <li>λ en fonction de cos θ<sub>corrigé</sub> pour les branches P et R, et la régression qui vérifie la loi du réseau (la pente donne 2d).</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script>
+/* ============================================================ Outils */
+const NS = "http://www.w3.org/2000/svg";
+const $ = (s) => document.querySelector(s);
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const fr = (x, n) => x.toFixed(n).replace(".", ",").replace("-", "−");
+const num = (s) => parseFloat(String(s).replace(",", ".").replace("−", "-"));
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function dms(deg) {
+  let d = Math.floor(deg), mf = (deg - d) * 60, m = Math.floor(mf), s = Math.round((mf - m) * 60);
+  if (s === 60) { s = 0; m += 1; }
+  if (m === 60) { m = 0; d += 1; }
+  return `${d}°${String(m).padStart(2, "0")}′${String(s).padStart(2, "0")}″`;
+}
+
+/* ============================================================ Raies du CO2 */
+// Bande 00°1 -> 10°0. Constantes de rotation en cm-1.
+const NU0 = 960.958, BU = 0.38714, BL = 0.39021, D_GR = 1000 / 135; // pas du réseau en µm
+const LINES = [];
+for (let J = 4; J <= 44; J += 2) {
+  for (const br of ["P", "R"]) {
+    const Ju = br === "P" ? J - 1 : J + 1;
+    const nu = NU0 + BU * Ju * (Ju + 1) - BL * J * (J + 1);
+    const lam = 1e4 / nu;
+    const gain = (2 * Ju + 1) * Math.exp(-BU * Ju * (Ju + 1) * 1.4388 / 400);
+    const theta = Math.acos(Math.round(lam * 1000) / 1000 / (2 * D_GR)) * 180 / Math.PI; // λ arrondie à 3 décimales, comme le protocole
+    LINES.push({ name: `${br}(${J})`, br, J, nu, lam, gain, theta });
+  }
+}
+const GMAX = Math.max(...LINES.map((l) => l.gain));
+LINES.forEach((l) => (l.g = l.gain / GMAX));
+
+/* ============================================================ Graphique générique (lignes) */
+function lineChart(host, o) {
+  const W = o.w || 760, H = o.h || 300, m = { l: 56, r: 90, t: 16, b: 48 };
+  host.innerHTML = "";
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
+  const tip = document.createElement("div"); tip.className = "tip"; host.appendChild(tip);
+  const [x0, x1] = o.x, [y0, y1] = o.y;
+  const X = (v) => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = (v) => H - m.b - (v - y0) / (y1 - y0) * (H - m.t - m.b);
+  // grille et axes
+  (o.yticks || []).forEach((t) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: css("--grid") }, svg);
+    el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, svg, o.yfmt ? o.yfmt(t) : t);
+  });
+  (o.xticks || []).forEach((t) => {
+    el("text", { x: X(t), y: H - m.b + 18, "text-anchor": "middle" }, svg, o.xfmt ? o.xfmt(t) : t);
+  });
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: css("--muted") }, svg);
+  el("line", { x1: m.l, x2: m.l, y1: m.t, y2: H - m.b, stroke: css("--muted") }, svg);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 8, "text-anchor": "middle", class: "axis-label" }, svg, o.xlabel);
+  el("text", { x: 16, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "axis-label", transform: `rotate(-90 16 ${(m.t + H - m.b) / 2})` }, svg, o.ylabel);
+  (o.vmarks || []).forEach((v) => {
+    el("line", { x1: X(v.x), x2: X(v.x), y1: m.t, y2: H - m.b, stroke: css("--muted"), "stroke-dasharray": "4 4" }, svg);
+    el("text", { x: X(v.x) + 6, y: m.t + 12, fill: css("--ink") }, svg, v.label);
+  });
+  // séries
+  o.series.forEach((s) => {
+    const d = s.pts.map((p, i) => `${i ? "L" : "M"}${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join("");
+    el("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": s.dash || "" }, svg);
+    if (s.at) {
+      let p = s.pts[0];
+      for (const q of s.pts) if (Math.abs(q[0] - s.at[0]) < Math.abs(p[0] - s.at[0])) p = q;
+      el("text", { x: X(p[0]) + (s.at[2] === "end" ? -8 : 8), y: Y(p[1]) + s.at[1], "text-anchor": s.at[2], fill: css("--ink") }, svg, s.name);
+    } else if (s.label !== false) {
+      const p = s.pts[s.pts.length - 1];
+      el("text", { x: X(p[0]) + 6, y: Y(p[1]) + 4, fill: css("--ink") }, svg, s.name);
+    }
+  });
+  // légende
+  if (o.legend) {
+    o.legend.innerHTML = o.series.filter((s) => s.legend !== false).map((s) => `<span style="--c:${s.color}">${s.name}</span>`).join("");
+  }
+  // survol: ligne verticale + points + infobulle
+  const vline = el("line", { y1: m.t, y2: H - m.b, stroke: css("--muted"), visibility: "hidden" }, svg);
+  const dots = o.series.map((s) => el("circle", { r: 4.5, fill: s.color, stroke: css("--sheet"), "stroke-width": 2, visibility: "hidden" }, svg));
+  const hit = el("rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" }, svg);
+  function move(ev) {
+    const r = svg.getBoundingClientRect();
+    const xv = x0 + ((ev.clientX - r.left) * W / r.width - m.l) / (W - m.l - m.r) * (x1 - x0);
+    if (xv < x0 || xv > x1) return hide();
+    let lines = [o.tipx ? o.tipx(xv) : ""];
+    o.series.forEach((s, i) => {
+      let best = s.pts[0];
+      for (const p of s.pts) if (Math.abs(p[0] - xv) < Math.abs(best[0] - xv)) best = p;
+      dots[i].setAttribute("cx", X(best[0])); dots[i].setAttribute("cy", Y(best[1])); dots[i].setAttribute("visibility", "visible");
+      if (o.tipy) lines.push(`<span style="color:${s.color}">●</span> ${s.name}: ${o.tipy(best[1])}`);
+    });
+    vline.setAttribute("x1", X(xv)); vline.setAttribute("x2", X(xv)); vline.setAttribute("visibility", "visible");
+    tip.innerHTML = lines.filter(Boolean).join("<br>");
+    tip.style.display = "block";
+    const px = (ev.clientX - r.left), hr = host.getBoundingClientRect();
+    tip.style.left = Math.min(px + 14, hr.width - tip.offsetWidth - 4) + "px";
+    tip.style.top = (ev.clientY - hr.top - 10) + "px";
+  }
+  function hide() { tip.style.display = "none"; vline.setAttribute("visibility", "hidden"); dots.forEach((d) => d.setAttribute("visibility", "hidden")); }
+  if (o.tipy || o.tipx) { hit.addEventListener("mousemove", move); hit.addEventListener("mouseleave", hide); }
+  return { svg, X, Y };
+}
+
+/* ============================================================ Spectre (bâtonnets) */
+function spectrumChart(host, opts = {}) {
+  const W = 900, H = opts.h || 280, m = { l: 56, r: 20, t: 26, b: 46 };
+  host.innerHTML = "";
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}` }, host);
+  const tip = document.createElement("div"); tip.className = "tip"; host.appendChild(tip);
+  const x0 = 10.08, x1 = 10.88;
+  const X = (v) => m.l + (v - x0) / (x1 - x0) * (W - m.l - m.r);
+  const Y = (v) => H - m.b - v * (H - m.t - m.b);
+  [0.25, 0.5, 0.75, 1].forEach((t) => {
+    el("line", { x1: m.l, x2: W - m.r, y1: Y(t), y2: Y(t), stroke: css("--grid") }, svg);
+    el("text", { x: m.l - 8, y: Y(t) + 4, "text-anchor": "end" }, svg, fr(t, 2));
+  });
+  for (let t = 10.1; t <= 10.85; t += 0.1) el("text", { x: X(t), y: H - m.b + 18, "text-anchor": "middle" }, svg, fr(t, 1));
+  el("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: css("--muted") }, svg);
+  el("text", { x: (m.l + W - m.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis-label" }, svg, "Longueur d'onde λ [µm]");
+  el("text", { x: 14, y: (m.t + H - m.b) / 2, "text-anchor": "middle", class: "axis-label", transform: `rotate(-90 14 ${(m.t + H - m.b) / 2})` }, svg, "Gain relatif");
+  el("text", { x: X(10.09), y: Y(0.9), fill: css("--ink") }, svg, "branche R");
+  el("text", { x: X(10.87), y: Y(0.9), "text-anchor": "end", fill: css("--ink") }, svg, "branche P");
+  const marks = {};
+  LINES.forEach((l) => {
+    const c = l.br === "P" ? css("--s1") : css("--s2");
+    const g = el("g", { tabindex: 0, "aria-label": `${l.name}, ${fr(l.lam, 3)} micromètres` }, svg);
+    el("line", { x1: X(l.lam), x2: X(l.lam), y1: Y(0), y2: Y(l.g) + 2, stroke: c, "stroke-width": 3, "stroke-linecap": "round" }, g);
+    const ring = el("circle", { cx: X(l.lam), cy: Y(l.g), r: 6, fill: "none", stroke: css("--ink"), "stroke-width": 2, visibility: "hidden" }, g);
+    el("rect", { x: X(l.lam) - 6, y: m.t, width: 12, height: H - m.t - m.b, fill: "transparent" }, g);
+    const show = () => {
+      tip.innerHTML = `<b>${l.name}</b><br>λ = ${fr(l.lam, 3)} µm<br>θ attendu = ${dms(l.theta)} (${fr(l.theta, 3)}°)`;
+      tip.style.display = "block";
+      const hr = host.getBoundingClientRect(), sr = svg.getBoundingClientRect();
+      const px = X(l.lam) * sr.width / W;
+      tip.style.left = Math.min(px + 12, hr.width - tip.offsetWidth - 4) + "px";
+      tip.style.top = (Y(l.g) * sr.height / H - 10) + "px";
+    };
+    g.addEventListener("mouseenter", show); g.addEventListener("focus", show);
+    g.addEventListener("mouseleave", () => (tip.style.display = "none"));
+    g.addEventListener("blur", () => (tip.style.display = "none"));
+    marks[l.name] = ring;
+  });
+  // étiquettes directes sur les deux raies de référence
+  ["P(20)", "R(20)"].forEach((n) => {
+    const l = LINES.find((q) => q.name === n);
+    el("text", { x: X(l.lam), y: Y(l.g) - 12, "text-anchor": "middle", fill: css("--ink") }, svg, n);
+  });
+  let sel = null;
+  const pick = el("line", { y1: m.t, y2: H - m.b, stroke: css("--beam"), "stroke-width": 1.5, "stroke-dasharray": "5 4", visibility: "hidden" }, svg);
+  return {
+    select(name, lam) {
+      if (sel) sel.setAttribute("visibility", "hidden");
+      sel = marks[name]; if (sel) sel.setAttribute("visibility", "visible");
+      if (lam !== undefined) { pick.setAttribute("x1", X(lam)); pick.setAttribute("x2", X(lam)); pick.setAttribute("visibility", "visible"); }
+    }
+  };
+}
+
+/* ============================================================ Diagramme d'énergie */
+function drawEnergy() {
+  const svg = $("#energy"); svg.innerHTML = "";
+  const Y = (e) => 360 - e * 0.13;
+  const lvl = (x1, x2, e, label, side) => {
+    el("line", { x1, x2, y1: Y(e), y2: Y(e), stroke: css("--ink"), "stroke-width": 2.5 }, svg);
+    el("text", { x: side === "l" ? x1 - 8 : x2 + 8, y: Y(e) + 4, "text-anchor": side === "l" ? "end" : "start", fill: css("--ink"), "font-size": 14 }, svg, label);
+  };
+  const arrow = (x1, y1, x2, y2, color, w, dash, id) => {
+    const mk = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, svg);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: color }, mk);
+    el("line", { x1, y1, x2, y2, stroke: color, "stroke-width": w, "stroke-dasharray": dash || "", "marker-end": `url(#${id})` }, svg);
+  };
+  el("text", { x: 190, y: 384, "text-anchor": "middle", fill: css("--muted"), "font-size": 15 }, svg, "N₂");
+  el("text", { x: 560, y: 384, "text-anchor": "middle", fill: css("--muted"), "font-size": 15 }, svg, "CO₂");
+  lvl(130, 250, 0, "v = 0", "l");
+  lvl(130, 250, 2331, "v = 1 (2331)", "l");
+  lvl(470, 650, 0, "00°0", "r");
+  lvl(470, 650, 667, "01¹0 (667)", "r");
+  lvl(470, 560, 1285, "02°0 (1285)", "l");
+  lvl(580, 650, 1388, "10°0 (1388)", "r");
+  lvl(470, 650, 2349, "00°1 (2349)", "r");
+  arrow(170, Y(0) - 4, 170, Y(2331) + 6, css("--muted"), 2, "", "ae");
+  el("text", { x: 160, y: Y(1150), "text-anchor": "end", fill: css("--muted"), "font-size": 13 }, svg, "électrons");
+  el("text", { x: 160, y: Y(1150) + 16, "text-anchor": "end", fill: css("--muted"), "font-size": 13 }, svg, "de la décharge");
+  arrow(255, Y(2331), 462, Y(2349), css("--plasma"), 2, "6 5", "at");
+  el("text", { x: 360, y: Y(2349) - 12, "text-anchor": "middle", fill: css("--plasma"), "font-size": 13 }, svg, "collision N₂ → CO₂");
+  arrow(615, Y(2349) + 4, 615, Y(1388) - 6, css("--s1"), 3, "", "a1");
+  el("text", { x: 625, y: Y(1870), fill: css("--s1"), "font-size": 15 }, svg, "10,6 µm");
+  arrow(515, Y(2349) + 4, 515, Y(1285) - 6, css("--s2"), 3, "", "a2");
+  el("text", { x: 505, y: Y(1820), "text-anchor": "end", fill: css("--s2"), "font-size": 15 }, svg, "9,6 µm");
+  arrow(600, Y(1388) + 4, 590, Y(667) - 6, css("--muted"), 1.5, "3 4", "a3");
+  arrow(530, Y(1285) + 4, 540, Y(667) - 6, css("--muted"), 1.5, "3 4", "a4");
+  arrow(560, Y(667) + 4, 560, Y(0) - 6, css("--muted"), 1.5, "3 4", "a5");
+  el("text", { x: 700, y: Y(330), fill: css("--muted"), "font-size": 13 }, svg, "retour au niveau de base");
+  el("text", { x: 700, y: Y(330) + 16, fill: css("--muted"), "font-size": 13 }, svg, "par collisions (surtout avec le He)");
+}
+
+/* ============================================================ Modes de vibration */
+function drawVib() {
+  const svg = $("#vib"); svg.innerHTML = "";
+  const mk = el("marker", { id: "va", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto" }, svg);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: css("--plasma") }, mk);
+  const mol = (cx, title, arrows) => {
+    el("line", { x1: cx - 70, x2: cx + 70, y1: 80, y2: 80, stroke: css("--muted"), "stroke-width": 3 }, svg);
+    [[-70, "O", "#e05555"], [0, "C", "#555b6e"], [70, "O", "#e05555"]].forEach(([dx, t, c]) => {
+      el("circle", { cx: cx + dx, cy: 80, r: t === "C" ? 15 : 18, fill: c }, svg);
+      el("text", { x: cx + dx, y: 85, "text-anchor": "middle", fill: "#fff", "font-size": 14 }, svg, t);
+    });
+    arrows.forEach(([dx, ax, ay]) => {
+      if (ay === 0) {
+        el("line", { x1: cx + dx - ax / 2, y1: 44, x2: cx + dx + ax / 2, y2: 44, stroke: css("--plasma"), "stroke-width": 3, "marker-end": "url(#va)" }, svg);
+      } else {
+        const sy = 80 + Math.sign(ay) * 22;
+        el("line", { x1: cx + dx, y1: sy, x2: cx + dx, y2: sy + ay, stroke: css("--plasma"), "stroke-width": 3, "marker-end": "url(#va)" }, svg);
+      }
+    });
+    el("text", { x: cx, y: 145, "text-anchor": "middle", fill: css("--ink"), "font-size": 15 }, svg, title);
+  };
+  mol(150, "symétrique (v₁ 0 0)", [[-70, -34, 0], [70, 34, 0]]);
+  mol(450, "flexion (0 v₂ 0)", [[-70, 0, 30], [0, 0, -30], [70, 0, 30]]);
+  mol(750, "antisymétrique (0 0 v₃)", [[-70, 34, 0], [0, -30, 0], [70, 34, 0]]);
+}
+
+/* ============================================================ Échelle de rotation */
+function drawLadder() {
+  const svg = $("#ladder"); svg.innerHTML = "";
+  const up = [[17, 30], [19, 52], [21, 78], [23, 108]], lo = [[16, 186], [18, 206], [20, 230], [22, 258]];
+  el("text", { x: 20, y: 70, fill: css("--muted"), "font-size": 13 }, svg, "00°1 (J impairs)");
+  el("text", { x: 20, y: 226, fill: css("--muted"), "font-size": 13 }, svg, "10°0 (J pairs)");
+  up.forEach(([j, y]) => { el("line", { x1: 150, x2: 470, y1: y, y2: y, stroke: css("--ink"), "stroke-width": 1.6 }, svg); el("text", { x: 480, y: y + 4, fill: css("--ink"), "font-size": 13 }, svg, `J = ${j}`); });
+  lo.forEach(([j, y]) => { el("line", { x1: 150, x2: 470, y1: y, y2: y, stroke: css("--ink"), "stroke-width": 1.6 }, svg); el("text", { x: 480, y: y + 4, fill: css("--ink"), "font-size": 13 }, svg, `J = ${j}`); });
+  const arr = (x, y1, y2, c, id, lab) => {
+    const mk = el("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, svg);
+    el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, mk);
+    el("line", { x1: x, x2: x, y1: y1 + 3, y2: y2 - 4, stroke: c, "stroke-width": 3, "marker-end": `url(#${id})` }, svg);
+    el("text", { x: x + 8, y: (y1 + y2) / 2 + 4, fill: c, "font-size": 14 }, svg, lab);
+  };
+  arr(250, 52, 230, css("--s1"), "lp", "P(20)");
+  arr(370, 78, 230, css("--s2"), "lr", "R(20)");
+}
+
+/* ============================================================ Décharge et puissance */
+function drawDischarge() {
+  const ps = [
+    { name: "basse pression", Vi: 7, Vc: 9.5, Ic: 6, color: css("--s1") },
+    { name: "pression moyenne", Vi: 8.5, Vc: 11.5, Ic: 6, color: css("--s2") },
+    { name: "haute pression", Vi: 10, Vc: 13.5, Ic: 6, color: css("--s3") },
+  ];
+  ps.forEach((p) => {
+    p.pts = [];
+    for (let I = 6; I <= 35; I += 0.5) p.pts.push([I, I / ((I - p.Ic) / p.Vi + p.Ic / p.Vc)]);
+  });
+  lineChart($("#vi"), {
+    series: ps, x: [4, 36], y: [6, 14.5], legend: $("#vi-legend"),
+    xlabel: "Courant de décharge I", ylabel: "Tension VD",
+  });
+  const pi = [];
+  for (let I = 0; I <= 35; I += 0.5) { const e = Math.max(0, I - 8); pi.push([I, 14 * e / (1 + e / 18) / 15]); }
+  lineChart($("#pi"), {
+    series: [{ name: "PL", color: css("--s1"), pts: pi, label: false }], x: [0, 36], y: [0, 15], w: 420, h: 260,
+    xlabel: "Courant I", ylabel: "Puissance PL",
+    vmarks: [{ x: 8, label: "seuil" }],
+  });
+  const pp = [];
+  for (let p = 5; p <= 45; p += 0.5) pp.push([p, 12 * Math.exp(-((p - 22) ** 2) / (2 * 10 ** 2))]);
+  lineChart($("#pp"), {
+    series: [{ name: "PL", color: css("--s1"), pts: pp, label: false }], x: [5, 46], y: [0, 13], w: 420, h: 260,
+    xlabel: "Pression p", ylabel: "Puissance PL",
+    vmarks: [{ x: 22, label: "optimum" }],
+  });
+}
+
+/* ============================================================ Brewster */
+function drawBrewster() {
+  const n = 1.49, s = [], p = [];
+  for (let a = 0; a <= 89.5; a += 0.5) {
+    const i = a * Math.PI / 180, t = Math.asin(Math.sin(i) / n);
+    const rs = ((Math.cos(i) - n * Math.cos(t)) / (Math.cos(i) + n * Math.cos(t))) ** 2;
+    const rp = ((n * Math.cos(i) - Math.cos(t)) / (n * Math.cos(i) + Math.cos(t))) ** 2;
+    s.push([a, rs * 100]); p.push([a, rp * 100]);
+  }
+  const tb = Math.atan(n) * 180 / Math.PI;
+  lineChart($("#br"), {
+    series: [
+      { name: "polarisation s", color: css("--s2"), pts: s, at: [44, -14, "end"] },
+      { name: "polarisation p", color: css("--s1"), pts: p, at: [80, 4, "start"] },
+    ],
+    x: [0, 90], y: [0, 100], legend: $("#br-legend"),
+    xticks: [0, 15, 30, 45, 60, 75, 90], xfmt: (t) => t + "°", yticks: [0, 25, 50, 75, 100], yfmt: (t) => t + " %",
+    xlabel: "Angle d'incidence", ylabel: "Réflexion par surface",
+    vmarks: [{ x: tb, label: `Brewster, ${fr(tb, 1)}°` }],
+    tipx: (x) => `${fr(x, 1)}°`, tipy: (y) => fr(y, 1) + " %",
+  });
+  const i = tb * Math.PI / 180, t = Math.asin(Math.sin(i) / n);
+  const rs = ((Math.cos(i) - n * Math.cos(t)) / (Math.cos(i) + n * Math.cos(t))) ** 2;
+  const trip = (1 - rs) ** 4;
+  $("#br-text").textContent = `À l'angle de Brewster, la polarisation s perd ${fr(rs * 100, 1)} % à chaque surface. Après les quatre surfaces d'un aller-retour, il en reste seulement ${fr(trip * 100, 0)} %, alors que le coupleur ne laisse sortir que 10 %. La polarisation s ne peut donc pas osciller.`;
+}
+
+/* ============================================================ Modes transverses */
+const W0 = 1.73; // mm
+const MODES = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [2, 0], [2, 1]];
+function laguerre(p, M, x) {
+  if (p === 0) return 1;
+  if (p === 1) return 1 + M - x;
+  return (M + 1) * (M + 2) / 2 - (M + 2) * x + x * x / 2;
+}
+function drawModes() {
+  const grid = $("#modes-grid"); grid.innerHTML = "";
+  const plate = $("#plateview").checked;
+  const iris = num($("#iris").value);
+  $("#iris-val").textContent = fr(iris, 1);
+  const N = 160, FIELD = 12; // mm
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  MODES.forEach(([p, M]) => {
+    const a = 2 * p + M + 1, d = 2 * W0 * Math.sqrt(a);
+    const div = document.createElement("div");
+    div.className = "mode" + (d > iris ? " cut" : "");
+    const c = document.createElement("canvas"); c.width = N; c.height = N;
+    const ctx = c.getContext("2d"), img = ctx.createImageData(N, N);
+    let max = 0; const vals = new Float32Array(N * N);
+    for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+      const xm = (i - N / 2 + 0.5) / N * FIELD, ym = (j - N / 2 + 0.5) / N * FIELD;
+      const r2 = xm * xm + ym * ym, x = 2 * r2 / (W0 * W0), phi = Math.atan2(ym, xm);
+      const L = laguerre(p, M, x);
+      const v = Math.pow(x, M) * L * L * Math.exp(-x) * (M ? Math.cos(M * phi) ** 2 : 1);
+      vals[j * N + i] = v; if (v > max) max = v;
+    }
+    for (let k = 0; k < N * N; k++) {
+      const v = Math.pow(vals[k] / max, 0.8);
+      let rgb;
+      if (plate) { // fond fluorescent, tache sombre
+        rgb = [228 - 170 * v, 242 - 180 * v, 184 - 140 * v];
+      } else if (dark) {
+        rgb = [28 + 170 * v, 31 + 125 * v, 42 + 210 * v];
+      } else {
+        rgb = [255 - 140 * v, 255 - 183 * v, 255 - 47 * v];
+      }
+      img.data.set([rgb[0], rgb[1], rgb[2], 255], k * 4);
+    }
+    ctx.putImageData(img, 0, 0);
+    ctx.beginPath();
+    ctx.arc(N / 2, N / 2, iris / 2 / FIELD * N, 0, 2 * Math.PI);
+    ctx.strokeStyle = plate ? "#333" : css("--ink"); ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.stroke();
+    div.appendChild(c);
+    const lab = document.createElement("div");
+    lab.innerHTML = `TEM<sub>${p}${M}</sub><span class="tag">2σ = ${fr(d, 2)} mm, ${d > iris ? "coupé" : "passe"}</span>`;
+    div.appendChild(lab);
+    grid.appendChild(div);
+  });
+}
+
+/* ============================================================ Réseau */
+let spec2;
+function drawLittrow(th) {
+  const svg = $("#littrow"); svg.innerHTML = "";
+  const cx = 300, cy = 130, L = 90, t = th * Math.PI / 180;
+  // le dessin exagère l'écart à 45° pour qu'on voie la rotation
+  const shown = (45 + (th - 45) * 4) * Math.PI / 180;
+  const ux = Math.cos(shown), uy = -Math.sin(shown);
+  const mk = el("marker", { id: "lb", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto" }, svg);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: css("--beam") }, mk);
+  el("line", { x1: 20, y1: cy - 5, x2: cx - 8, y2: cy - 5, stroke: css("--beam"), "stroke-width": 2.5, "stroke-dasharray": "8 5", "marker-end": "url(#lb)" }, svg);
+  el("line", { x1: cx - 8, y1: cy + 5, x2: 30, y2: cy + 5, stroke: css("--beam"), "stroke-width": 2.5, "stroke-dasharray": "8 5", "marker-end": "url(#lb)" }, svg);
+  el("text", { x: 30, y: cy - 14, fill: css("--beam"), "font-size": 13 }, svg, "vers le laser et retour");
+  // réseau
+  el("line", { x1: cx - ux * L, y1: cy - uy * L, x2: cx + ux * L, y2: cy + uy * L, stroke: css("--ink"), "stroke-width": 6, "stroke-linecap": "round" }, svg);
+  for (let k = -8; k <= 8; k++) {
+    const px = cx + ux * k * 10, py = cy + uy * k * 10;
+    el("line", { x1: px, y1: py, x2: px + uy * 8, y2: py - ux * 8, stroke: css("--ink"), "stroke-width": 1 }, svg);
+  }
+  // axe et angle θ
+  el("line", { x1: cx, y1: cy, x2: cx + 100, y2: cy, stroke: css("--muted"), "stroke-dasharray": "3 4" }, svg);
+  const r = 46;
+  el("path", { d: `M${cx + r},${cy} A${r},${r} 0 0 0 ${cx + r * ux},${cy + r * uy}`, fill: "none", stroke: css("--plasma"), "stroke-width": 2 }, svg);
+  const bis = shown / 2;
+  el("text", { x: cx + (r + 16) * Math.cos(bis), y: cy - (r + 16) * Math.sin(bis) + 5, fill: css("--plasma"), "font-size": 16, "text-anchor": "middle" }, svg, "θ");
+  // ordre 0
+  const ox = Math.cos(2 * shown), oy = -Math.sin(2 * shown);
+  el("line", { x1: cx, y1: cy, x2: cx - ox * 110, y2: cy + Math.abs(oy) * 110, stroke: css("--muted"), "stroke-width": 1.5, "stroke-dasharray": "4 4" }, svg);
+  el("text", { x: cx - ox * 110 - 4, y: cy + Math.abs(oy) * 110 + 16, fill: css("--muted"), "font-size": 12, "text-anchor": "middle" }, svg, "ordre 0, vers un absorbeur");
+}
+function updateGrating() {
+  const th = num($("#theta").value);
+  const lam = 2 * D_GR * Math.cos(th * Math.PI / 180);
+  let best = LINES[0];
+  LINES.forEach((l) => { if (Math.abs(l.lam - lam) < Math.abs(best.lam - lam)) best = l; });
+  drawLittrow(th);
+  const far = Math.abs(best.lam - lam) > 0.02;
+  $("#grating-read").innerHTML =
+    `<p>θ = <b>${dms(th)}</b> (${fr(th, 3)}°)</p>
+     <p>λ renvoyée = 2d·cos θ = <b>${fr(lam, 3)}</b> µm</p>
+     <p>Raie la plus proche: <b>${best.name}</b>, ${fr(best.lam, 3)} µm, gain relatif ${fr(best.g, 2)}</p>
+     <p class="small">${far ? "Aucune raie de la bande à 10,6 µm n'est proche: le laser risque de ne pas osciller ici." : best.g < 0.25 ? "Raie au bout de la branche: peu de gain, le laser sera faible." : "Le laser devrait osciller sur cette raie."}</p>`;
+  spec2.select(best.name, lam);
+}
+
+/* ============================================================ Calculateurs */
+function lineOptions(sel, def) {
+  sel.innerHTML = LINES.slice().sort((a, b) => a.theta - b.theta).map((l) => `<option ${l.name === def ? "selected" : ""}>${l.name}</option>`).join("");
+}
+function updateDT() {
+  const l = LINES.find((q) => q.name === $("#dt-line").value);
+  const tgt = LINES.find((q) => q.name === $("#dt-target").value);
+  const th = num($("#dt-d").value) + num($("#dt-m").value) / 60 + num($("#dt-s").value) / 3600;
+  const out = $("#dt-out");
+  if (!isFinite(th)) { out.innerHTML = "<span>Entrer l'angle lu en degrés, minutes et secondes.</span><span></span>"; return; }
+  const dth = th - l.theta;
+  const aim = tgt.theta + dth;
+  const sgn = dth < 0 ? "−" : "+";
+  out.innerHTML =
+    `<span>θ attendu pour ${l.name}</span><span>${dms(l.theta)}</span>
+     <span>Décalage Δθ</span><span>${sgn} ${fr(Math.abs(dth) * 60, 2)}′ (${fr(dth, 4)}°)</span>
+     <span>θ attendu pour ${tgt.name}</span><span>${dms(tgt.theta)}</span>
+     <span>Angle à lire pour ${tgt.name}</span><span><b>${dms(aim)}</b></span>`;
+}
+function updateV() {
+  const vs = num($("#v-vs").value), i = num($("#v-i").value), vd = num($("#v-vd").value), pl = num($("#v-pl").value);
+  const vdc = vs - 50 * i / 1000; // kV
+  const pd = vd * i; // kV*mA = W
+  const ok = Math.abs(vdc - vd) < 0.3;
+  $("#v-out").innerHTML =
+    `<span>VD attendue = VS − 50 kΩ·I</span><span>${fr(vdc, 2)} kV ${isFinite(vd) ? (ok ? "(proche de la lecture)" : "(loin de la lecture, à vérifier)") : ""}</span>
+     <span>PD = VD·I</span><span>${fr(pd, 0)} W</span>
+     <span>Efficacité η = PL/PD</span><span><b>${fr(pl / pd * 100, 1)} %</b></span>`;
+}
+const PS = [["TEM00", 2.5], ["TEM01", 5.1], ["TEM10", 7.6], ["TEM11", 10.2], ["TEM12 ou TEM20", 12.7]];
+function updateG() {
+  const pl = num($("#g-pl").value), p = num($("#g-p").value), ps = num($("#g-mode").value);
+  const g = (0.10 + pl / ps) / 87;
+  const N = g / 2e-18;
+  const ntot = 7.25e18 * p / 400, nco2 = 0.12 * ntot;
+  const sci = (x) => { const e = Math.floor(Math.log10(x)); return `${fr(x / 10 ** e, 2)}×10<sup>${e}</sup>`; };
+  $("#g-out").innerHTML =
+    `<span>Gain g</span><span>${fr(g * 1000, 2)}×10<sup>−3</sup> cm⁻¹</span>
+     <span>Molécules inversées N = g/σ</span><span>${sci(N)} cm⁻³</span>
+     <span>Molécules de CO₂</span><span>${sci(nco2)} cm⁻³</span>
+     <span>Fraction inversée</span><span><b>${fr(N / nco2 * 100, 1)} %</b></span>`;
+}
+
+/* ============================================================ Tableau des raies */
+function lineTable() {
+  const rows = LINES.slice().sort((a, b) => b.lam - a.lam).map((l) =>
+    `<tr><td>${l.name}</td><td>${fr(l.lam, 3)}</td><td>${fr(l.nu, 2)}</td><td>${dms(l.theta)}</td><td>${fr(l.theta, 3)}</td><td>${fr(l.g, 2)}</td></tr>`).join("");
+  $("#line-table").innerHTML = `<table class="data"><thead><tr><th>Raie</th><th>λ [µm]</th><th>ν [cm⁻¹]</th><th>θ attendu</th><th>θ [°]</th><th>gain rel.</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+/* ============================================================ Navigation */
+function railSpy() {
+  const links = [...document.querySelectorAll("nav.rail a")];
+  const obs = new IntersectionObserver((es) => {
+    es.forEach((e) => {
+      if (e.isIntersecting) links.forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+    });
+  }, { rootMargin: "-20% 0px -70% 0px" });
+  document.querySelectorAll("main section").forEach((s) => obs.observe(s));
+}
+
+/* ============================================================ Démarrage */
+function drawAll() {
+  drawEnergy(); drawVib(); drawLadder();
+  $("#spec-legend").innerHTML = `<span style="--c:${css("--s1")}">branche P</span><span style="--c:${css("--s2")}">branche R</span>`;
+  spectrumChart($("#spectrum"));
+  spec2 = spectrumChart($("#spectrum2"), { h: 220 });
+  drawDischarge(); drawBrewster(); drawModes(); updateGrating();
+}
+lineTable();
+lineOptions($("#dt-line"), "P(20)");
+lineOptions($("#dt-target"), "R(20)");
+$("#g-mode").innerHTML = PS.map(([n, v], i) => `<option value="${v}" ${i === 4 ? "selected" : ""}>${n} (Ps = ${fr(v, 1)} W)</option>`).join("");
+drawAll();
+updateDT(); updateV(); updateG();
+$("#iris").addEventListener("input", drawModes);
+$("#plateview").addEventListener("change", drawModes);
+document.querySelectorAll("[data-iris]").forEach((b) => b.addEventListener("click", () => { $("#iris").value = b.dataset.iris; drawModes(); }));
+$("#theta").addEventListener("input", updateGrating);
+$("#tminus").addEventListener("click", () => { $("#theta").value = num($("#theta").value) - 1 / 60; updateGrating(); });
+$("#tplus").addEventListener("click", () => { $("#theta").value = num($("#theta").value) + 1 / 60; updateGrating(); });
+["#dt-line", "#dt-target", "#dt-d", "#dt-m", "#dt-s"].forEach((s) => $(s).addEventListener("input", updateDT));
+["#v-vs", "#v-i", "#v-vd", "#v-pl"].forEach((s) => $(s).addEventListener("input", updateV));
+["#g-pl", "#g-p", "#g-mode"].forEach((s) => $(s).addEventListener("input", updateG));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", drawAll);
+railSpy();
+</script>
+</body>
+</html>
