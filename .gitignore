@@ -54,3 +54,7 @@ rayons-x/data/**/Projections/
 
 # Rayons X: volumes reconstruits en Python (cache de calcul)
 rayons-x/scripts/cache/
+
+# Laser CO2: archive des photos du labo (~400 Mo), trop grosse pour GitHub.
+# Gardée en local seulement.
+laser-co2/data/*.zip

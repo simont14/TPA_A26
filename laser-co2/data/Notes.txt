@@ -1,0 +1,21 @@
+Durant le lab nous avons fait Partie 1 2 et 3 Genre les courbe a pression constante et à courrant constant alors ca a va dans le rapport. Dans les photos il y a des photos des instrumment pour avoir l'incertitude ou donnée sur les instrument ou wahtever.
+Les donnée en valeur pour ces première partie sont dans le word qu'on avait préparé. Il y a aussi une photo du setup au complet.
+Aussi, Avec l'assistant, nous avons beaucoup discuté et posé beacoup de questoin et c'est lui qui va corriger et il avait l'aire très interessé qu'on mettent dans le repport des sections qui parle de certain specification et remarque meme si l,experience n'est pas à propos de ca, des information générale et meme peu^têtre des proposition d'experience future pour tester certaint hypothèse posé sur certain partie.
+Il y a entre autre la luminescence du tube, il y a 2 photos qui montre les 2 bouts du tube et on vois que un des deux bout est plus virant et meme peuêtre différente couleur. Ce serait interessant de parlé de ce phenomene dans le laboratoire. Peutêtre une hypothèse et un teste qui pourrait être réalisé pour tester cette hypothèse.
+Ensuite on a parlé avec l'assistant de plusieurs trucs comme l'inversion de population les niveau du CO2 c'est modes de resonance, l'importance de refroidire, l'importance des fenêtres à l'angle de brewster. L'assistance m'a aussi parlé de l'effet doppler cinétique alors si il y a quelquechose à dire à propos de ca ca serait interessant aussi. Aussi parlé de LPM et de pourquoi quand la pression est trop haute dans le tube le laser fonctionene moins et pourquoi trop basse ca fonctionne moins. Aussi il précise qu'il ne veux pas de grid dans les graph et il ne veux pas de bullet points.
+Pour la partie avec le reasue de blaze et les raies on est passé vite la dessu on comprennait pas trpo ce qu'on fesait, on en a moins parlé alors selon moi si on peu faire un rapport assé long avec assé de contenu interessant comme je te dit pour ne pas parlé es réseau de blaze je pense que ce serait OK.
+Aussi on a pas fait la section avec les iris alors scrap that.
+Aussi l'auxiliaire de cours nous a parlé de la longeur du laser de son importance de la largeur du tube de son importance.
+Enfait il nous as parlé de tout ce qui est ici dans la préparatoin:Vous devrez discuter avec l’auxiliaire d’enseignement des points suivants :
+— Les dimensions du laser utilisé ;
+— les conditions générales de fonctionnement d’un laser ;
+— l’effet des fenêtres à angle de Brewster ;
+— la polarisation du faisceau laser ;
+— les avantages et désavantages d’un laser à flot continu ;
+— le nombre de degrés de liberté des molécules de CO2 ;
+— l’énergie relative des niveaux vibrationnels ;
+— l’énergie des niveaux rotationnels ;
+— l’importance de refroidir le milieu actif. alors selon moi il va bien aimési on prend le temps de parlé de ca dans notre raport et si on fait des lien intrressant.
+Aussi n'oublie pas le truc de différence de lumière au 2 bout du tube ca c'est vraiment le genre de truc que l'auxilière aimait qu'on en parle et il y avait un mistère autours de ca alors une explication, un théorie, un lien avec la mtière du cours ca serait vraiment cool dans le rapport meme si c'est pas vraiment la forme classique d'un rapport ca peux prendre de la place.
+assure toi aussi de prendre le style linguistique expiqué dans le readme de claude et de bien faire le rapprot.
+Les photos sont dans un Zip avec ca.
